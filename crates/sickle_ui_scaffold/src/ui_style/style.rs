@@ -59,40 +59,6 @@ impl UiStyleExt for Commands<'_, '_>
     }
 }
 
-pub struct UiStyleUnchecked<'a>
-{
-    pub commands: EntityCommands<'a>,
-}
-
-impl UiStyleUnchecked<'_>
-{
-    /// Returns the Entity that is the target of all styling commands
-    pub fn id(&self) -> Entity
-    {
-        self.commands.id()
-    }
-
-    /// Returns the underlying EntityCommands via reborrow
-    pub fn entity_commands(&mut self) -> EntityCommands<'_>
-    {
-        self.commands.reborrow()
-    }
-}
-
-pub trait UiStyleUncheckedExt
-{
-    /// Same as [`UiStyleExt::style`], except styling calls will bypass attribute locks
-    fn style_unchecked(&mut self, entity: Entity) -> UiStyleUnchecked<'_>;
-}
-
-impl UiStyleUncheckedExt for Commands<'_, '_>
-{
-    fn style_unchecked(&mut self, entity: Entity) -> UiStyleUnchecked<'_>
-    {
-        UiStyleUnchecked { commands: self.entity(entity) }
-    }
-}
-
 pub trait LogicalEq<Rhs: ?Sized = Self>
 {
     fn logical_eq(&self, other: &Rhs) -> bool;

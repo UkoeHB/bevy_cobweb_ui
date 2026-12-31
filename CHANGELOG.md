@@ -4,7 +4,7 @@
 
 - Resume crate maintenance.
 - Add `load_local!()` and `local!()` macros for embedding cob files next to the rust files that add UI logic. Hot-reloading embedded files requires bevy v0.20 due to a bug (TODO).
-- Remove `sickle_ui_macros` and unused manual UI-builder tools.
+- Remove `sickle_ui_macros` and various unused sickle_ui helpers.
 
 
 ## 0.22.2

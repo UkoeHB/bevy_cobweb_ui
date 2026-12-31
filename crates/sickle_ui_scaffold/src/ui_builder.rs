@@ -152,13 +152,6 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
         self.commands().style(entity)
     }
 
-    /// Same as [`UiBuilder<'_, Entity>::style()`], except style commands bypass possible attribute locks.
-    pub fn style_unchecked(&mut self) -> UiStyleUnchecked<'_>
-    {
-        let entity = self.id();
-        self.commands().style_unchecked(entity)
-    }
-
     /// Spawn a child node as a child of the current entity identified by [`UiBuilder<'_, Entity>::id()`]
     ///
     /// Does nothing if the entity does not exist.
@@ -186,18 +179,6 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
         let entity = self.id();
         if let Ok(mut ec) = self.commands().get_entity(entity) {
             ec.insert(bundle);
-        }
-        self
-    }
-
-    /// Insert a [`Name`] component to the current entity (identified by [`UiBuilder<'_, Entity>::id()`])
-    ///
-    /// Does nothing if the entity does not exist.
-    pub fn named(&mut self, name: impl Into<String>) -> &mut Self
-    {
-        let entity = self.id();
-        if let Ok(mut ec) = self.commands().get_entity(entity) {
-            ec.named(name);
         }
         self
     }
