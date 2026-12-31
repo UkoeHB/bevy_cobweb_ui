@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.3
+
+- Resume crate maintenance.
+- Add `load_local!()` and `local!()` macros for embedding cob files next to the rust files that add UI logic. Hot-reloading embedded files requires bevy v0.20 due to a bug (TODO).
+
+
 ## 0.22.2
 
 - (01/13/2026) Crate maintenance ends.
