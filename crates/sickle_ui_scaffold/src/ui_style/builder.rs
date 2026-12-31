@@ -103,9 +103,7 @@ impl StyleBuilder
 
     pub fn custom(&mut self, type_id: TypeId, attr: Arc<dyn StaticAttributeObject>) -> &mut Self
     {
-        self.add(DynamicStyleAttribute::Static(StaticStyleAttribute::Custom(
-            CustomStaticStyleAttribute::new(type_id, attr),
-        )));
+        self.add(DynamicStyleAttribute::Static(StaticStyleAttribute::new(type_id, attr)));
 
         self
     }

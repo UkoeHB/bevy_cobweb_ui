@@ -10,13 +10,13 @@ use crate::*;
 //-------------------------------------------------------------------------------------------------------------------
 
 #[derive(Clone)]
-pub struct CustomStaticStyleAttribute
+pub struct StaticStyleAttribute
 {
     type_id: TypeId,
     attr: Arc<dyn StaticAttributeObject>,
 }
 
-impl CustomStaticStyleAttribute
+impl StaticStyleAttribute
 {
     pub fn new(type_id: TypeId, attr: Arc<dyn StaticAttributeObject>) -> Self
     {
@@ -27,11 +27,11 @@ impl CustomStaticStyleAttribute
     {
         ui_style
             .entity_commands()
-            .queue(ApplyCustomStaticStyleAttribute { attr: self.attr.clone() });
+            .queue(ApplyStaticStyleAttribute { attr: self.attr.clone() });
     }
 }
 
-impl LogicalEq for CustomStaticStyleAttribute
+impl LogicalEq for StaticStyleAttribute
 {
     fn logical_eq(&self, other: &Self) -> bool
     {
@@ -39,15 +39,15 @@ impl LogicalEq for CustomStaticStyleAttribute
     }
 }
 
-impl Debug for CustomStaticStyleAttribute
+impl Debug for StaticStyleAttribute
 {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result
     {
-        f.debug_struct("CustomStaticStyleAttribute").finish()
+        f.debug_struct("StaticStyleAttribute").finish()
     }
 }
 
-impl PartialEq for CustomStaticStyleAttribute
+impl PartialEq for StaticStyleAttribute
 {
     fn eq(&self, other: &Self) -> bool
     {
@@ -162,12 +162,12 @@ impl PartialEq for AnimatedStyleAttribute
 
 //-------------------------------------------------------------------------------------------------------------------
 
-pub struct ApplyCustomStaticStyleAttribute
+pub struct ApplyStaticStyleAttribute
 {
     pub attr: Arc<dyn StaticAttributeObject>,
 }
 
-impl EntityCommand for ApplyCustomStaticStyleAttribute
+impl EntityCommand for ApplyStaticStyleAttribute
 {
     fn apply(self, e: EntityWorldMut)
     {

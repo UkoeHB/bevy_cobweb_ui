@@ -1,5 +1,4 @@
 use bevy::ecs::system::EntityCommands;
-use bevy::platform::collections::HashSet;
 use bevy::prelude::*;
 use cob_sickle_math::Lerp;
 
@@ -101,56 +100,6 @@ pub trait LogicalEq<Rhs: ?Sized = Self>
     fn logical_ne(&self, other: &Rhs) -> bool
     {
         !self.logical_eq(other)
-    }
-}
-
-/// A set of attributes that should be protected against styling via [`UiStyleExt::style`] commands.
-///
-/// Used by widgets to protect attributes that are controlled by logic and should not be styled by end users.
-#[derive(Component, Debug, Default, Reflect)]
-pub struct LockedStyleAttributes(pub HashSet<LockableStyleAttribute>);
-
-impl LockedStyleAttributes
-{
-    /// Creates a new empty set
-    pub fn new() -> Self
-    {
-        Self(HashSet::<LockableStyleAttribute>::default())
-    }
-
-    /// Creates a new set from the provided set of [`LockableStyleAttribute`]s
-    pub fn lock(attributes: impl Into<HashSet<LockableStyleAttribute>>) -> Self
-    {
-        Self(attributes.into())
-    }
-
-    /// Creates a new set from the provided list of [`LockableStyleAttribute`]s
-    pub fn from_vec(attributes: Vec<LockableStyleAttribute>) -> Self
-    {
-        let mut set = HashSet::<LockableStyleAttribute>::with_capacity(attributes.len());
-        for attribute in attributes.iter() {
-            if !set.contains(attribute) {
-                set.insert(*attribute);
-            }
-        }
-
-        Self(set)
-    }
-
-    /// Checks whether the set contains the attribute
-    pub fn contains(&self, attr: LockableStyleAttribute) -> bool
-    {
-        self.0.contains(&attr)
-    }
-}
-
-impl From<LockableStyleAttribute> for HashSet<LockableStyleAttribute>
-{
-    fn from(value: LockableStyleAttribute) -> Self
-    {
-        let mut set = HashSet::<LockableStyleAttribute>::new();
-        set.insert(value);
-        set
     }
 }
 

@@ -542,9 +542,8 @@ impl NodeAttribute
     pub fn dynamic_style_attribute(&self) -> DynamicStyleAttribute
     {
         match self.cached.clone() {
-            CachedAttribute::Static(attr) => DynamicStyleAttribute::Static(StaticStyleAttribute::Custom(
-                CustomStaticStyleAttribute::new(self.type_id, attr),
-            )),
+            CachedAttribute::Static(attr) => DynamicStyleAttribute::Static(StaticStyleAttribute::new(self.type_id, attr),
+            ),
             CachedAttribute::Responsive(attr) => {
                 DynamicStyleAttribute::Responsive(ResponsiveStyleAttribute::new(self.type_id, attr))
             }

@@ -1,11 +1,7 @@
-mod attribute;
+mod dynamic_vals;
 mod builder;
-mod generated;
-mod manual;
 mod style;
 
-pub use attribute::*;
+pub use dynamic_vals::*;
 pub use builder::*;
-pub use generated::*;
-pub use manual::*;
 pub use style::*;

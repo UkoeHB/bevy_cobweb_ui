@@ -24,7 +24,6 @@ pub mod cob
 
 pub mod sickle
 {
-    pub use cob_sickle_macros::*;
     pub use cob_sickle_math::*;
     pub use cob_sickle_ui_scaffold::*;
 }
