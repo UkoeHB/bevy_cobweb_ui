@@ -38,14 +38,9 @@ pub mod prelude
     pub use crate::plugin::*;
     pub use crate::scene::*;
     pub use crate::{
-        __cob_embedded_path_construction,
-        __cob_embedded_path_for_cobfile,
-        __cob_embedded_path,
-        load_local,
-        local
+        __cob_embedded_path, __cob_embedded_path_construction, __cob_embedded_path_for_cobfile, load_local, local,
     };
 }
-
 
 //-------------------------------------------------------------------------------------------------------------------
 
@@ -57,7 +52,8 @@ pub fn __cob_embedded_path_construction(
     src_prefix: &str,
     parent_path: Option<&Path>,
     end_path: impl AsRef<str>,
-) -> PathBuf {
+) -> PathBuf
+{
     let mut maybe_parent = parent_path;
     let after_src = loop {
         let Some(parent) = maybe_parent else {

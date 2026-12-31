@@ -274,7 +274,8 @@ impl CobNumberValue
 
             let converted = f as f32;
             let diff = ((converted as f64) - f) as f32;
-            let diff2 = (converted + diff) - converted; // Check if the diff is 'observable' on the converted value.
+            let diff2 = (converted + diff) - converted; // Check if the diff is 'observable' on the converted
+                                                        // value.
             if diff2.is_subnormal() || diff2 == 0.0 {
                 Some(converted)
             } else {

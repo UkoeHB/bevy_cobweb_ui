@@ -1,7 +1,7 @@
-mod dynamic_vals;
 mod builder;
+mod dynamic_vals;
 mod style;
 
-pub use dynamic_vals::*;
 pub use builder::*;
+pub use dynamic_vals::*;
 pub use style::*;

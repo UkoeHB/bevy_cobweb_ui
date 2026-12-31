@@ -201,8 +201,7 @@ impl LoadableCursor
                 })))
             }
             Self::Url { url, hotspot } => {
-                if cfg!(not(all(target_family = "wasm", target_os = "unknown")))
-                {
+                if cfg!(not(all(target_family = "wasm", target_os = "unknown"))) {
                     warn_once!("making cursor icon from URL {url:?}; only WASM targets are supported, but the target \
                         is not WASM; this warning only prints once");
                 }
