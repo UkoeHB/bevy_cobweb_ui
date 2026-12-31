@@ -1,7 +1,5 @@
 # Bevy Cobweb UI
 
-**No longer maintained as of 01/13/2026.**
-
 A UI and asset-management framework for the `bevy` game engine.
 
 Depends on `bevy` and [bevy_cobweb](https://github.com/UkoeHB/bevy_cobweb).
@@ -74,7 +72,7 @@ Syntax highlighting is provided for the `.rawcob` file extension:
 
 | `bevy` | `bevy_cobweb_ui` |
 |-------|-------------------|
-| 0.17  | 0.22 - main     |
-| 0.16  | 0.13 - 0.21     |
-| 0.15  | 0.5 - 0.12    |
-| 0.14  | 0.1 - 0.4     |
+| 0.17  | 0.22              |
+| 0.16  | 0.13 - 0.21       |
+| 0.15  | 0.5 - 0.12        |
+| 0.14  | 0.1 - 0.4         |

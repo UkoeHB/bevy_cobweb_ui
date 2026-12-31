@@ -16,7 +16,7 @@ struct SetText
     color: Color,
 }
 
-fn get_component_or_warn<T: Component<Mutability = Mutable>>(entity: Entity, world: &mut World) -> Option<Mut<T>>
+fn get_component_or_warn<T: Component<Mutability = Mutable>>(entity: Entity, world: &mut World) -> Option<Mut<'_, T>>
 {
     let Some(comp) = world.get_mut::<T>(entity) else {
         warn!("Expected component not found on entity {}!", entity);

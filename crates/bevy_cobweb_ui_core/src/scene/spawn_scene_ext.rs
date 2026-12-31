@@ -112,7 +112,7 @@ pub mod scene_traits
         type Builder<'a>: SceneNodeBuilderOuter<'a>;
 
         /// Gets a [`Commands`] instance.
-        fn commands(&mut self) -> Commands;
+        fn commands(&mut self) -> Commands<'_, '_>;
         /// Gets the parent entity for scenes loaded with this `SceneBuilder`.
         fn scene_parent_entity(&self) -> Option<Entity>;
         /// Prepares a scene node to receive scene data.
@@ -150,7 +150,7 @@ impl<'a, T> SceneHandle<'a, T>
 where
     T: scene_traits::SceneNodeBuilderOuter<'a>,
 {
-    fn get_impl(&mut self, scene: SceneRef) -> SceneHandle<T::Builder<'_>>
+    fn get_impl(&mut self, scene: SceneRef) -> SceneHandle<'_, T::Builder<'_>>
     {
         let Some(entity) = self
             .scene_builder
@@ -224,14 +224,14 @@ where
     }
 
     /// Gets a specific child in order to edit it directly.
-    pub fn get(&mut self, child: impl AsRef<str>) -> SceneHandle<T::Builder<'_>>
+    pub fn get(&mut self, child: impl AsRef<str>) -> SceneHandle<'_, T::Builder<'_>>
     {
         let scene = self.scene.e(child);
         self.get_impl(scene)
     }
 
     /// Gets a specific child positioned relative to the root node in order to edit it directly.
-    pub fn get_from_root(&mut self, path: impl AsRef<str>) -> SceneHandle<T::Builder<'_>>
+    pub fn get_from_root(&mut self, path: impl AsRef<str>) -> SceneHandle<'_, T::Builder<'_>>
     {
         let scene = self.scene.extend_from_index(0, path);
         self.get_impl(scene)
@@ -411,7 +411,7 @@ impl<'w, 's> scene_traits::SceneNodeBuilder for Commands<'w, 's>
 {
     type Builder<'a> = EntityCommands<'a>;
 
-    fn commands(&mut self) -> Commands
+    fn commands(&mut self) -> Commands<'_, '_>
     {
         self.reborrow()
     }
@@ -440,7 +440,7 @@ impl scene_traits::SceneNodeBuilder for EntityCommands<'_>
 {
     type Builder<'a> = EntityCommands<'a>;
 
-    fn commands(&mut self) -> Commands
+    fn commands(&mut self) -> Commands<'_, '_>
     {
         self.commands()
     }

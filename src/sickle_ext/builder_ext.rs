@@ -22,7 +22,7 @@ pub trait NodeSpawningExt
         &mut self,
         scene_ref: SceneRef,
         callback: impl FnOnce(&mut UiBuilder<Entity>, SceneRef),
-    ) -> UiBuilder<Entity>;
+    ) -> UiBuilder<'_, Entity>;
 }
 
 impl NodeSpawningExt for UiBuilder<'_, UiRoot>
@@ -31,7 +31,7 @@ impl NodeSpawningExt for UiBuilder<'_, UiRoot>
         &mut self,
         scene_ref: SceneRef,
         callback: impl FnOnce(&mut UiBuilder<Entity>, SceneRef),
-    ) -> UiBuilder<Entity>
+    ) -> UiBuilder<'_, Entity>
     {
         let mut node = self.spawn(Node::default());
         node.entity_commands().build(scene_ref.clone());
@@ -46,7 +46,7 @@ impl NodeSpawningExt for UiBuilder<'_, Entity>
         &mut self,
         scene_ref: SceneRef,
         callback: impl FnOnce(&mut UiBuilder<Entity>, SceneRef),
-    ) -> UiBuilder<Entity>
+    ) -> UiBuilder<'_, Entity>
     {
         let id = self.id();
         if self.commands().get_entity(id).is_err() {

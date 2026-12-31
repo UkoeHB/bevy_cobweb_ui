@@ -122,7 +122,7 @@ impl SceneLayer
     }
 
     /// Inserts a node with `id` at the current update position.
-    pub(crate) fn insert(&mut self, id: &ScenePath) -> SceneLayerInsertionResult
+    pub(crate) fn insert(&mut self, id: &ScenePath) -> SceneLayerInsertionResult<'_>
     {
         let position = self.end_index;
         self.end_index += 1;
@@ -348,7 +348,7 @@ impl SceneBuilderInner
         Self { manifest_map, ..default() }
     }
 
-    fn manifest_map(&self) -> MutexGuard<ManifestMap>
+    fn manifest_map(&self) -> MutexGuard<'_, ManifestMap>
     {
         self.manifest_map.lock().unwrap()
     }

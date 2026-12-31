@@ -53,7 +53,7 @@ where
     T: Copy,
 {
     /// Reborrows self with a shorter lifetime.
-    pub fn reborrow(&mut self) -> UiBuilder<T>
+    pub fn reborrow(&mut self) -> UiBuilder<'_, T>
     {
         UiBuilder { commands: self.commands.reborrow(), context: self.context }
     }
@@ -64,7 +64,7 @@ impl UiBuilder<'_, UiRoot>
     /// Spawn a bundle as a root node (without parent)
     ///
     /// The returned builder can be used to add children to the newly root node.
-    pub fn spawn(&mut self, bundle: impl Bundle) -> UiBuilder<Entity>
+    pub fn spawn(&mut self, bundle: impl Bundle) -> UiBuilder<'_, Entity>
     {
         let new_entity = self.commands().spawn(bundle).id();
 
@@ -109,7 +109,7 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
     /// Points to the entity currently being built upon (see [`UiBuilder<'_, Entity>::id()`]).
     ///
     /// Panics if the entity doesn't exist.
-    pub fn entity_commands(&mut self) -> EntityCommands
+    pub fn entity_commands(&mut self) -> EntityCommands<'_>
     {
         let entity = self.id();
         self.commands().entity(entity)
@@ -146,7 +146,7 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
     ///     }
     /// }
     /// ```
-    pub fn style(&mut self) -> UiStyle
+    pub fn style(&mut self) -> UiStyle<'_>
     {
         let entity = self.id();
         self.commands().style(entity)
@@ -163,7 +163,7 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
     }
 
     /// Same as [`UiBuilder<'_, Entity>::style()`], except style commands bypass possible attribute locks.
-    pub fn style_unchecked(&mut self) -> UiStyleUnchecked
+    pub fn style_unchecked(&mut self) -> UiStyleUnchecked<'_>
     {
         let entity = self.id();
         self.commands().style_unchecked(entity)
@@ -172,7 +172,7 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
     /// Spawn a child node as a child of the current entity identified by [`UiBuilder<'_, Entity>::id()`]
     ///
     /// Does nothing if the entity does not exist.
-    pub fn spawn(&mut self, bundle: impl Bundle) -> UiBuilder<Entity>
+    pub fn spawn(&mut self, bundle: impl Bundle) -> UiBuilder<'_, Entity>
     {
         let mut new_entity = Entity::PLACEHOLDER;
 
@@ -239,10 +239,10 @@ impl<T> UiBuilder<'_, (Entity, T)>
 pub trait UiBuilderExt
 {
     /// A contextual UI Builder, see [`UiBuilder<'a, T>`]
-    fn ui_builder<T>(&mut self, context: T) -> UiBuilder<T>;
+    fn ui_builder<T>(&mut self, context: T) -> UiBuilder<'_, T>;
 
     /// A UI Builder for the root of a UI tree.
-    fn ui_root(&mut self) -> UiBuilder<UiRoot>
+    fn ui_root(&mut self) -> UiBuilder<'_, UiRoot>
     {
         self.ui_builder(UiRoot)
     }
@@ -250,7 +250,7 @@ pub trait UiBuilderExt
 
 impl UiBuilderExt for Commands<'_, '_>
 {
-    fn ui_builder<T>(&mut self, context: T) -> UiBuilder<T>
+    fn ui_builder<T>(&mut self, context: T) -> UiBuilder<'_, T>
     {
         UiBuilder { commands: self.reborrow(), context }
     }
@@ -258,7 +258,7 @@ impl UiBuilderExt for Commands<'_, '_>
 
 impl UiBuilderExt for EntityCommands<'_>
 {
-    fn ui_builder<T>(&mut self, context: T) -> UiBuilder<T>
+    fn ui_builder<T>(&mut self, context: T) -> UiBuilder<'_, T>
     {
         UiBuilder { commands: self.commands(), context }
     }

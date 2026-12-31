@@ -15,7 +15,7 @@ pub fn prepare_test_app() -> App
 
 //-------------------------------------------------------------------------------------------------------------------
 
-pub fn test_span(val: &str) -> Span
+pub fn test_span(val: &str) -> Span<'_>
 {
     Span::new_extra(val, CobLocationMetadata { file: "test.cob" })
 }

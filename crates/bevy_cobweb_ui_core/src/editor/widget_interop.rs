@@ -117,8 +117,8 @@ impl ReflectStructurePath
     // target
     pub(super) fn try_patch_value(
         &self,
-        target: &mut Box<(dyn PartialReflect + 'static)>,
-        value: Box<(dyn PartialReflect + 'static)>,
+        target: &mut Box<dyn PartialReflect + 'static>,
+        value: Box<dyn PartialReflect + 'static>,
     ) -> Result<(), Option<ApplyError>>
     {
         if self.path.len() == 0 {

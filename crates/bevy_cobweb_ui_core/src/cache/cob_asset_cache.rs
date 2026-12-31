@@ -99,7 +99,7 @@ impl CobAssetCache
         self.manifest_map.clone()
     }
 
-    fn manifest_map(&mut self) -> MutexGuard<ManifestMap>
+    fn manifest_map(&mut self) -> MutexGuard<'_, ManifestMap>
     {
         self.manifest_map.lock().unwrap()
     }

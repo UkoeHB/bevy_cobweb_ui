@@ -8,7 +8,7 @@ pub trait UiContainerExt
         &mut self,
         bundle: impl Bundle,
         spawn_children: impl FnOnce(&mut UiBuilder<Entity>),
-    ) -> UiBuilder<Entity>;
+    ) -> UiBuilder<'_, Entity>;
 }
 
 impl UiContainerExt for UiBuilder<'_, UiRoot>
@@ -17,7 +17,7 @@ impl UiContainerExt for UiBuilder<'_, UiRoot>
         &mut self,
         bundle: impl Bundle,
         spawn_children: impl FnOnce(&mut UiBuilder<Entity>),
-    ) -> UiBuilder<Entity>
+    ) -> UiBuilder<'_, Entity>
     {
         let mut new_builder = self.spawn(bundle);
         spawn_children(&mut new_builder);
@@ -32,7 +32,7 @@ impl UiContainerExt for UiBuilder<'_, Entity>
         &mut self,
         bundle: impl Bundle,
         spawn_children: impl FnOnce(&mut UiBuilder<Entity>),
-    ) -> UiBuilder<Entity>
+    ) -> UiBuilder<'_, Entity>
     {
         let mut new_builder = self.spawn(bundle);
         spawn_children(&mut new_builder);

@@ -8,7 +8,7 @@ use crate::prelude::*;
 impl CobNumber
 {
     #[cold]
-    pub(super) fn unexpected(&self) -> Unexpected
+    pub(super) fn unexpected(&self) -> Unexpected<'_>
     {
         match self.number {
             CobNumberValue::Uint(val) => Unexpected::Unsigned(val as u64),

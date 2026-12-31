@@ -19,7 +19,7 @@ impl UiStyle<'_>
     }
 
     /// Returns the underlying EntityCommands via reborrow
-    pub fn entity_commands(&mut self) -> EntityCommands
+    pub fn entity_commands(&mut self) -> EntityCommands<'_>
     {
         self.commands.reborrow()
     }
@@ -49,12 +49,12 @@ pub trait UiStyleExt
     ///     }
     /// }
     /// ```
-    fn style(&mut self, entity: Entity) -> UiStyle;
+    fn style(&mut self, entity: Entity) -> UiStyle<'_>;
 }
 
 impl UiStyleExt for Commands<'_, '_>
 {
-    fn style(&mut self, entity: Entity) -> UiStyle
+    fn style(&mut self, entity: Entity) -> UiStyle<'_>
     {
         UiStyle { commands: self.entity(entity) }
     }
@@ -74,7 +74,7 @@ impl UiStyleUnchecked<'_>
     }
 
     /// Returns the underlying EntityCommands via reborrow
-    pub fn entity_commands(&mut self) -> EntityCommands
+    pub fn entity_commands(&mut self) -> EntityCommands<'_>
     {
         self.commands.reborrow()
     }
@@ -83,12 +83,12 @@ impl UiStyleUnchecked<'_>
 pub trait UiStyleUncheckedExt
 {
     /// Same as [`UiStyleExt::style`], except styling calls will bypass attribute locks
-    fn style_unchecked(&mut self, entity: Entity) -> UiStyleUnchecked;
+    fn style_unchecked(&mut self, entity: Entity) -> UiStyleUnchecked<'_>;
 }
 
 impl UiStyleUncheckedExt for Commands<'_, '_>
 {
-    fn style_unchecked(&mut self, entity: Entity) -> UiStyleUnchecked
+    fn style_unchecked(&mut self, entity: Entity) -> UiStyleUnchecked<'_>
     {
         UiStyleUnchecked { commands: self.entity(entity) }
     }

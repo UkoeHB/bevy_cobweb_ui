@@ -11,7 +11,7 @@ impl scene_traits::SceneNodeBuilder for UiBuilder<'_, UiRoot>
 {
     type Builder<'a> = UiBuilder<'a, Entity>;
 
-    fn commands(&mut self) -> Commands
+    fn commands(&mut self) -> Commands<'_, '_>
     {
         self.commands().reborrow()
     }
@@ -43,7 +43,7 @@ impl scene_traits::SceneNodeBuilder for UiBuilder<'_, Entity>
 {
     type Builder<'a> = UiBuilder<'a, Entity>;
 
-    fn commands(&mut self) -> Commands
+    fn commands(&mut self) -> Commands<'_, '_>
     {
         self.commands().reborrow()
     }

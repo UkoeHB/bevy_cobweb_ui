@@ -30,7 +30,7 @@ macro_rules! load_embedded_scene_file {
     ($app: ident, $crate_name: expr, $source_path: expr, $widget_file: expr) => {{
         use crate::prelude::LoadedCobAssetFilesAppExt;
         bevy::asset::embedded_asset!($app, $source_path, $widget_file);
-        $app.load(concat!("embedded://", $crate_name, "/", $widget_file));
+        $app.load("embedded://".to_owned() + $crate_name + "/" + $widget_file);
     }};
 }
 

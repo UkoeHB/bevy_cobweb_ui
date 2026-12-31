@@ -242,7 +242,7 @@ impl SceneBuffer
         Self { manifest_map, ..default() }
     }
 
-    fn manifest_map(&mut self) -> MutexGuard<ManifestMap>
+    fn manifest_map(&mut self) -> MutexGuard<'_, ManifestMap>
     {
         self.manifest_map.lock().unwrap()
     }
