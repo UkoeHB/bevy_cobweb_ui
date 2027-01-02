@@ -548,10 +548,7 @@ impl Plugin for CobEditorBuildPlugin
         // TODO: this camera needs to ignore non-UI entities, but render layers seems like an awkward solution
         app.world_mut().spawn((
             Camera2d,
-            Camera {
-                target: RenderTarget::Window(WindowRef::Entity(editor_window)),
-                ..default()
-            },
+            RenderTarget::Window(WindowRef::Entity(editor_window)),
             EditorCamera,
         ));
 

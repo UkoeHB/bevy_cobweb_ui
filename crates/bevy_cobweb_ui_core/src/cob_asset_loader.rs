@@ -9,6 +9,7 @@ use crate::editor::{CobFileHash, CobHashRegistry};
 
 //-------------------------------------------------------------------------------------------------------------------
 
+#[derive(TypePath)]
 struct CobAssetLoader
 {
     #[cfg(feature = "editor")]
@@ -29,8 +30,8 @@ impl AssetLoader for CobAssetLoader
     ) -> Result<Self::Asset, Self::Error>
     {
         // Get file name including source.
-        let file = load_context.asset_path().path().to_string_lossy();
-        let file = match load_context.asset_path().source() {
+        let file = load_context.path().path().to_string_lossy();
+        let file = match load_context.path().source() {
             AssetSourceId::Default => String::from(&*file),
             AssetSourceId::Name(name) => format!("{}://{}", *name, &*file),
         };

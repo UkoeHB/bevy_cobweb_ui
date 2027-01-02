@@ -1,3 +1,5 @@
+//! OLD CODE FOR TextShadowGroup, UNUSED
+
 use bevy::math::Affine2;
 use bevy::prelude::*;
 use bevy::render::sync_world::TemporaryRenderEntity;

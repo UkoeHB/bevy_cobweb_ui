@@ -1,9 +1,8 @@
 use bevy::prelude::*;
-use bevy::text::{ComputedTextBlock, LineBreak, TextLayoutInfo};
+use bevy::text::{ComputedTextBlock, LineBreak, LineHeight, TextLayoutInfo};
 use bevy::ui::widget::TextNodeFlags;
 use bevy::ui::ContentSize;
 use bevy_cobweb::prelude::*;
-use smallvec::SmallVec;
 
 use crate::prelude::*;
 
@@ -41,11 +40,53 @@ fn insert_text_line(
 
     // Add text to entity.
     let Ok(mut ec) = commands.get_entity(entity) else { return };
+    let lineheight: LineHeight = line.lineheight.into();
     ec.try_insert((
         Text(line.text),
         TextLayout { justify: line.justify, linebreak: line.linebreak },
         TextFont { font, font_size: line.size, ..default() },
+        lineheight
     ));
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+
+/// Implementation of [`LineHeight`] with serde support.
+#[derive(Reflect, Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub enum LineHeightImpl
+{
+    /// Set line height to a specific number of pixels
+    Px(f32),
+    /// Set line height to a multiple of the font size
+    RelativeToFont(f32),
+}
+
+impl From<LineHeight> for LineHeightImpl
+{
+    fn from(value: LineHeight) -> Self {
+        match value {
+            LineHeight::Px(v) => Self::Px(v),
+            LineHeight::RelativeToFont(v) => Self::RelativeToFont(v),
+        }
+    }
+}
+
+impl Into<LineHeight> for LineHeightImpl
+{
+    fn into(self) -> LineHeight {
+        match self {
+            Self::Px(v) => LineHeight::Px(v),
+            Self::RelativeToFont(v) => LineHeight::RelativeToFont(v),
+        }
+    }
+}
+
+impl Default for LineHeightImpl
+{
+    fn default() -> Self {
+        LineHeight::default().into()
+    }
 }
 
 //-------------------------------------------------------------------------------------------------------------------
@@ -70,6 +111,11 @@ pub struct TextLine
     /// Defaults to `25.0`.
     #[reflect(default = "TextLine::default_font_size")]
     pub size: f32,
+    /// The desired [`LineHeight`].
+    ///
+    /// Defaults to `25.0`.
+    #[reflect(default = "TextLine::default_line_height")]
+    pub lineheight: LineHeightImpl,
     /// The line's [`LineBreak`] behavior.
     ///
     /// Defaults to [`LineBreak::NoWrap`].
@@ -103,6 +149,11 @@ impl TextLine
     fn default_font_size() -> f32
     {
         25.
+    }
+
+    fn default_line_height() -> LineHeightImpl
+    {
+        LineHeightImpl::default()
     }
 
     fn default_line_break() -> LineBreak
@@ -149,6 +200,7 @@ impl Default for TextLine
             text: Self::default_text(),
             font: None,
             size: Self::default_font_size(),
+            lineheight: Self::default_line_height(),
             linebreak: Self::default_line_break(),
             justify: Self::default_justify_text(),
         }
@@ -186,7 +238,7 @@ impl Instruction for TextLineSize
         world.syscall(
             (entity, self.0),
             |In((id, size)): In<(Entity, f32)>, mut c: Commands, mut editor: TextEditor| {
-                let Some((_, text_font, _)) = editor.root(id) else {
+                let Some((_, text_font, _, _)) = editor.root(id) else {
                     if let Ok(mut ec) = c.get_entity(id) {
                         ec.try_insert((
                             Text(TextLine::default_text()),
@@ -245,7 +297,7 @@ impl Instruction for TextLineColor
         world.syscall(
             (entity, self.0),
             |In((id, color)): In<(Entity, Color)>, mut c: Commands, mut editor: TextEditor| {
-                let Some((_, _, text_color)) = editor.root(id) else {
+                let Some((_, _, text_color, _)) = editor.root(id) else {
                     if let Ok(mut ec) = c.get_entity(id) {
                         ec.try_insert((Text(TextLine::default_text()), TextColor(color)));
                     }
@@ -297,7 +349,7 @@ impl AnimatedAttribute for TextLineColor
     }
 }
 
-//-------------------------------------------------------------------------------------------------------------------
+// //-------------------------------------------------------------------------------------------------------------------
 
 /// Reimplementation of [`TextShadow`].
 #[derive(Reflect, Default, Debug, Copy, Clone, PartialEq)]
@@ -306,13 +358,13 @@ impl AnimatedAttribute for TextLineColor
     derive(serde::Serialize, serde::Deserialize),
     reflect(Serialize, Deserialize)
 )]
-pub struct TextShadowImpl
+pub struct AddTextShadow
 {
     pub offset: Vec2,
     pub color: Color,
 }
 
-impl cob_sickle_math::Lerp for TextShadowImpl
+impl cob_sickle_math::Lerp for AddTextShadow
 {
     fn lerp(&self, to: Self, t: f32) -> Self
     {
@@ -323,60 +375,28 @@ impl cob_sickle_math::Lerp for TextShadowImpl
     }
 }
 
-//-------------------------------------------------------------------------------------------------------------------
-
-/// Instruction for setting a group of text shadows on an entity.
-#[derive(Component, Reflect, Default, Debug, Clone, PartialEq, Deref, DerefMut)]
-#[cfg_attr(
-    feature = "serde",
-    derive(serde::Serialize, serde::Deserialize),
-    reflect(Serialize, Deserialize)
-)]
-pub struct TextShadowGroup(pub SmallVec<[TextShadowImpl; 4]>);
-
-impl TextShadowGroup
-{
-    pub fn new(shadow: TextShadowImpl) -> Self
-    {
-        Self(SmallVec::from_elem(shadow, 1))
-    }
-
-    pub fn from_slice(shadows: &[TextShadowImpl]) -> Self
-    {
-        Self(SmallVec::from_slice(shadows))
-    }
-}
-
-impl Instruction for TextShadowGroup
+impl Instruction for AddTextShadow
 {
     fn apply(self, entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.insert(self);
-        });
+        let shadow: TextShadow = self.into();
+        let Some(mut eshadow) = world.get_mut::<TextShadow>(entity) else {
+            let _ = world.get_entity_mut(entity).map(|mut ec| {
+                let _ = ec.insert(shadow);
+            });
+            return;
+        };
+        *eshadow = shadow;
     }
 
     fn revert(entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.remove::<Self>();
-        });
+        let Ok(mut ec) = world.get_entity_mut(entity) else { return };
+        ec.remove::<TextShadow>();
     }
 }
 
-impl cob_sickle_math::Lerp for TextShadowGroup
-{
-    fn lerp(&self, to: Self, t: f32) -> Self
-    {
-        let mut group = self.clone();
-        group.iter_mut().zip(to.iter()).for_each(|(grp, to)| {
-            *grp = grp.lerp(*to, t);
-        });
-        group
-    }
-}
-
-impl StaticAttribute for TextShadowGroup
+impl StaticAttribute for AddTextShadow
 {
     type Value = Self;
     fn construct(value: Self::Value) -> Self
@@ -385,15 +405,101 @@ impl StaticAttribute for TextShadowGroup
     }
 }
 
-impl ResponsiveAttribute for TextShadowGroup {}
-impl AnimatedAttribute for TextShadowGroup
+impl ResponsiveAttribute for AddTextShadow {}
+impl AnimatedAttribute for AddTextShadow
 {
     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
     {
-        let shadow = world.get::<Self>(entity).cloned()?;
-        Some(shadow)
+        let shadow = world.get::<TextShadow>(entity)?;
+        Some(Self::from(*shadow))
     }
 }
+
+impl Into<TextShadow> for AddTextShadow
+{
+    fn into(self) -> TextShadow {
+        TextShadow{ offset: self.offset, color: self.color }
+    }
+}
+
+impl From<TextShadow> for AddTextShadow
+{
+    fn from(shadow: TextShadow) -> Self {
+        Self{ offset: shadow.offset, color: shadow.color }
+    }
+}
+
+// //-------------------------------------------------------------------------------------------------------------------
+
+// /// Instruction for setting a group of text shadows on an entity.
+// #[derive(Component, Reflect, Default, Debug, Clone, PartialEq, Deref, DerefMut)]
+// #[cfg_attr(
+//     feature = "serde",
+//     derive(serde::Serialize, serde::Deserialize),
+//     reflect(Serialize, Deserialize)
+// )]
+// pub struct TextShadowGroup(pub SmallVec<[AddTextShadow; 4]>);
+
+// impl TextShadowGroup
+// {
+//     pub fn new(shadow: AddTextShadow) -> Self
+//     {
+//         Self(SmallVec::from_elem(shadow, 1))
+//     }
+
+//     pub fn from_slice(shadows: &[AddTextShadow]) -> Self
+//     {
+//         Self(SmallVec::from_slice(shadows))
+//     }
+// }
+
+// impl Instruction for TextShadowGroup
+// {
+//     fn apply(self, entity: Entity, world: &mut World)
+//     {
+//         let _ = world.get_entity_mut(entity).map(|mut e| {
+//             e.insert(self);
+//         });
+//     }
+
+//     fn revert(entity: Entity, world: &mut World)
+//     {
+//         let _ = world.get_entity_mut(entity).map(|mut e| {
+//             e.remove::<Self>();
+//         });
+//     }
+// }
+
+// impl cob_sickle_math::Lerp for TextShadowGroup
+// {
+//     fn lerp(&self, to: Self, t: f32) -> Self
+//     {
+//         let mut group = self.clone();
+//         group.iter_mut().zip(to.iter()).for_each(|(grp, to)| {
+//             *grp = grp.lerp(*to, t);
+//         });
+//         group
+//     }
+// }
+
+// impl StaticAttribute for TextShadowGroup
+// {
+//     type Value = Self;
+//     fn construct(value: Self::Value) -> Self
+//     {
+//         value
+//     }
+// }
+
+// impl ResponsiveAttribute for TextShadowGroup {}
+// impl AnimatedAttribute for TextShadowGroup
+// {
+//     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
+//     {
+//         let shadow = world.get::<Self>(entity).cloned()?;
+//         Some(shadow)
+//     }
+// }
 
 //-------------------------------------------------------------------------------------------------------------------
 
@@ -434,9 +540,9 @@ impl Plugin for UiTextExtPlugin
         app.register_static::<TextLine>()
             .register_static::<TextLineSize>()
             .register_animatable::<TextLineColor>()
-            .register_animatable::<TextShadowGroup>()
-            .register_animatable::<TextOutline>()
-            .register_type::<TextShadowImpl>();
+            .register_animatable::<AddTextShadow>()
+            // .register_animatable::<TextShadowGroup>()
+            .register_animatable::<TextOutline>();
     }
 }
 

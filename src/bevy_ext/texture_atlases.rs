@@ -13,13 +13,9 @@ use crate::prelude::*;
 pub struct SliceRect
 {
     #[reflect(default)]
-    pub top: f32,
+    pub min_inset: Vec2,
     #[reflect(default)]
-    pub bottom: f32,
-    #[reflect(default)]
-    pub left: f32,
-    #[reflect(default)]
-    pub right: f32,
+    pub max_inset: Vec2,
 }
 
 impl Into<BorderRect> for SliceRect
@@ -27,10 +23,8 @@ impl Into<BorderRect> for SliceRect
     fn into(self) -> BorderRect
     {
         BorderRect {
-            top: self.top,
-            bottom: self.bottom,
-            left: self.left,
-            right: self.left,
+            min_inset: self.min_inset,
+            max_inset: self.max_inset,
         }
     }
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+##
+
+- Update to bevy v0.18.
+    - Add `TextLine::lineheight` field for bevy's `LineHeight` component.
+    - Change `SliceRect` fields to `min_inset/max_inset` to match bevy's `BorderRect`.
+    - Remove warning for using custom cursor URLs on non-web. Bevy now has its own warning.
+    - Remove text shadow group support to reduce maintenance cost. Replace with `AddTextShadow` to match bevy's `TextShadow` for single shadows.
+
+
 ## 0.23.0
 
 - Resume crate maintenance.

@@ -24,7 +24,7 @@ fn relocalize_text(
     for (entity, mut localized) in localized_text.iter_mut() {
         let mut idx = 0;
 
-        writer.for_each(entity, |_, _, mut text, mut font, _| {
+        writer.for_each(entity, |_, _, mut text, mut font, _, _| {
             localized.localize_span(&localizer, &fonts, &mut *text, &mut font.font, idx);
             idx += 1;
         });
@@ -71,7 +71,7 @@ fn handle_new_localized_text(
     for (entity, mut localized) in localized_text.iter_mut() {
         let mut idx = 0;
 
-        writer.for_each(entity, |_, _, mut text, mut font, _| {
+        writer.for_each(entity, |_, _, mut text, mut font, _, _| {
             let this_idx = idx;
             idx += 1;
 

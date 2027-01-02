@@ -9,7 +9,7 @@ pub(crate) fn derive_type_name_impl(ast: DeriveInput) -> TokenStream
     let struct_name = &ast.ident;
     let type_name = struct_name.to_string();
 
-    // TypeName is not implement for generic types because the full type name is only known when instantiated.
+    // TypeName is not implemented for generic types because the full type name is only known when instantiated.
     format!(r#"
         impl TypeName for {} {{
             const NAME: &'static str = "{}";

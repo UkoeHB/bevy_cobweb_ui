@@ -33,7 +33,7 @@ async fn load_ftl_bundle_contents(
     let mut bundle = FluentBundle::new_concurrent(vec![data.locale]);
     for mut path in data.resources {
         if path.is_relative() {
-            if let Some(parent) = load_context.path().parent() {
+            if let Some(parent) = load_context.path().path().parent() {
                 path = parent.join(path);
             }
         }
@@ -69,7 +69,7 @@ struct FtlResource(FluentResource);
 
 //-------------------------------------------------------------------------------------------------------------------
 
-#[derive(Default)]
+#[derive(Default, TypePath)]
 struct FtlResourceLoader;
 
 impl AssetLoader for FtlResourceLoader
@@ -112,7 +112,7 @@ impl AssetLoader for FtlResourceLoader
 //-------------------------------------------------------------------------------------------------------------------
 
 /// [`AssetLoader`](bevy::asset::AssetLoader) implementation for [`FtlBundle`].
-#[derive(Default)]
+#[derive(Default, TypePath)]
 struct FtlBundleLoader;
 
 impl AssetLoader for FtlBundleLoader
@@ -128,7 +128,7 @@ impl AssetLoader for FtlBundleLoader
         load_context: &mut LoadContext<'_>,
     ) -> Result<Self::Asset, Self::Error>
     {
-        let path = load_context.path();
+        let path = load_context.path().path();
         let mut content = String::new();
         reader.read_to_string(&mut content).await?;
         match path.extension() {

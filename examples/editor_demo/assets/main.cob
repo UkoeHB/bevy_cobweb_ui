@@ -3,4 +3,4 @@
 
 #scenes
 "orbit"
-    Orbiter{radius:40.962933 velocity:-4.2340198}
+    Orbiter{radius:13.723596 velocity:-5.0556474}

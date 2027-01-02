@@ -810,7 +810,7 @@ pub struct FontVariant
     #[reflect(default)]
     pub style: FontStyle,
     #[reflect(default)]
-    pub weight: FontWeight,
+    pub weight: crate::prelude::FontWeight,
 }
 
 impl FontVariant

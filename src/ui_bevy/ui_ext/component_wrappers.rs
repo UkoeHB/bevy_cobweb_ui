@@ -1,75 +1,8 @@
 use bevy::prelude::*;
 use bevy::ui::FocusPolicy;
-use bevy_cobweb::prelude::*;
 
 use crate::prelude::*;
 use crate::sickle::Lerp;
-
-//-------------------------------------------------------------------------------------------------------------------
-
-fn set_border_radius_top_left(
-    In((entity, radius)): In<(Entity, Val)>,
-    mut c: Commands,
-    mut q: Query<Option<&mut BorderRadius>>,
-)
-{
-    let Ok(maybe_border_radius) = q.get_mut(entity) else { return };
-    let Some(mut border_radius) = maybe_border_radius else {
-        c.entity(entity).try_insert(BorderRadius::top_left(radius));
-        return;
-    };
-    border_radius.top_left = radius;
-}
-
-//-------------------------------------------------------------------------------------------------------------------
-
-fn set_border_radius_top_right(
-    In((entity, radius)): In<(Entity, Val)>,
-    mut c: Commands,
-    mut q: Query<Option<&mut BorderRadius>>,
-)
-{
-    let Ok(maybe_border_radius) = q.get_mut(entity) else { return };
-    let Some(mut border_radius) = maybe_border_radius else {
-        c.entity(entity).try_insert(BorderRadius::top_right(radius));
-        return;
-    };
-    border_radius.top_right = radius;
-}
-
-//-------------------------------------------------------------------------------------------------------------------
-
-fn set_border_radius_bottom_left(
-    In((entity, radius)): In<(Entity, Val)>,
-    mut c: Commands,
-    mut q: Query<Option<&mut BorderRadius>>,
-)
-{
-    let Ok(maybe_border_radius) = q.get_mut(entity) else { return };
-    let Some(mut border_radius) = maybe_border_radius else {
-        c.entity(entity)
-            .try_insert(BorderRadius::bottom_left(radius));
-        return;
-    };
-    border_radius.bottom_left = radius;
-}
-
-//-------------------------------------------------------------------------------------------------------------------
-
-fn set_border_radius_bottom_right(
-    In((entity, radius)): In<(Entity, Val)>,
-    mut c: Commands,
-    mut q: Query<Option<&mut BorderRadius>>,
-)
-{
-    let Ok(maybe_border_radius) = q.get_mut(entity) else { return };
-    let Some(mut border_radius) = maybe_border_radius else {
-        c.entity(entity)
-            .try_insert(BorderRadius::bottom_right(radius));
-        return;
-    };
-    border_radius.bottom_right = radius;
-}
 
 //-------------------------------------------------------------------------------------------------------------------
 
@@ -135,16 +68,14 @@ impl Instruction for BrRadius
 {
     fn apply(self, entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.insert(BorderRadius::all(self.0));
-        });
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius = BorderRadius::all(self.0);
     }
 
     fn revert(entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.remove::<BorderRadius>();
-        });
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius = BorderRadius::DEFAULT;
     }
 }
 
@@ -162,8 +93,8 @@ impl AnimatedAttribute for BrRadius
 {
     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
     {
-        let br = world.get::<BorderRadius>(entity).copied()?;
-        Some(br.top_left)
+        let node = world.get::<Node>(entity)?;
+        Some(node.border_radius.top_left)
     }
 }
 
@@ -184,14 +115,14 @@ impl Instruction for BrRadiusTopLeft
 {
     fn apply(self, entity: Entity, world: &mut World)
     {
-        world.syscall((entity, self.0), set_border_radius_top_left);
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.top_left = self.0;
     }
 
     fn revert(entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.remove::<BorderRadius>();
-        });
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.top_left = Val::Px(0.0);
     }
 }
 
@@ -209,8 +140,8 @@ impl AnimatedAttribute for BrRadiusTopLeft
 {
     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
     {
-        let br = world.get::<BorderRadius>(entity).copied()?;
-        Some(br.top_left)
+        let node = world.get::<Node>(entity)?;
+        Some(node.border_radius.top_left)
     }
 }
 
@@ -231,14 +162,14 @@ impl Instruction for BrRadiusTopRight
 {
     fn apply(self, entity: Entity, world: &mut World)
     {
-        world.syscall((entity, self.0), set_border_radius_top_right);
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.top_right = self.0;
     }
 
     fn revert(entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.remove::<BorderRadius>();
-        });
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.top_right = Val::Px(0.0);
     }
 }
 
@@ -256,8 +187,8 @@ impl AnimatedAttribute for BrRadiusTopRight
 {
     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
     {
-        let br = world.get::<BorderRadius>(entity).copied()?;
-        Some(br.top_right)
+        let node = world.get::<Node>(entity)?;
+        Some(node.border_radius.top_right)
     }
 }
 
@@ -278,14 +209,14 @@ impl Instruction for BrRadiusBottomLeft
 {
     fn apply(self, entity: Entity, world: &mut World)
     {
-        world.syscall((entity, self.0), set_border_radius_bottom_left);
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.bottom_left = self.0;
     }
 
     fn revert(entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.remove::<BorderRadius>();
-        });
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.bottom_left = Val::Px(0.0);
     }
 }
 
@@ -303,8 +234,8 @@ impl AnimatedAttribute for BrRadiusBottomLeft
 {
     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
     {
-        let br = world.get::<BorderRadius>(entity).copied()?;
-        Some(br.bottom_left)
+        let node = world.get::<Node>(entity)?;
+        Some(node.border_radius.bottom_left)
     }
 }
 
@@ -325,14 +256,14 @@ impl Instruction for BrRadiusBottomRight
 {
     fn apply(self, entity: Entity, world: &mut World)
     {
-        world.syscall((entity, self.0), set_border_radius_bottom_right);
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.bottom_right = self.0;
     }
 
     fn revert(entity: Entity, world: &mut World)
     {
-        let _ = world.get_entity_mut(entity).map(|mut e| {
-            e.remove::<BorderRadius>();
-        });
+        let Some(mut node) = world.get_mut::<Node>(entity) else { return };
+        node.border_radius.bottom_right = Val::Px(0.0);
     }
 }
 
@@ -350,8 +281,8 @@ impl AnimatedAttribute for BrRadiusBottomRight
 {
     fn get_value(entity: Entity, world: &World) -> Option<Self::Value>
     {
-        let br = world.get::<BorderRadius>(entity).copied()?;
-        Some(br.bottom_right)
+        let node = world.get::<Node>(entity)?;
+        Some(node.border_radius.bottom_right)
     }
 }
 

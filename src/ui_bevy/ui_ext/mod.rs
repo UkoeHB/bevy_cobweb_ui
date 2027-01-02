@@ -5,7 +5,7 @@ mod node_wrappers;
 mod opacity;
 mod plugin;
 mod text;
-mod text_rendering;
+// mod text_rendering;
 
 pub use component_wrappers::*;
 pub use image_node::*;
@@ -14,4 +14,4 @@ pub(crate) use node_wrappers::*;
 pub use opacity::*;
 pub use plugin::*;
 pub use text::*;
-pub(self) use text_rendering::*;
+// pub(self) use text_rendering::*;
