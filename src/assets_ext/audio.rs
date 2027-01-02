@@ -480,6 +480,8 @@ pub struct LoadLocalizedAudio(pub Vec<LocalizedAudio>);
 
 impl Command for LoadLocalizedAudio
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_localized_audio_sources);
@@ -496,6 +498,8 @@ pub struct LoadAudio(pub Vec<String>);
 
 impl Command for LoadAudio
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_audio_sources);

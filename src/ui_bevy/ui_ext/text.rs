@@ -1,5 +1,5 @@
 use bevy::prelude::*;
-use bevy::text::{ComputedTextBlock, LineBreak, LineHeight, TextLayoutInfo};
+use bevy::text::{ComputedTextBlock, LetterSpacing, LineBreak, LineHeight, TextLayoutInfo};
 use bevy::ui::widget::TextNodeFlags;
 use bevy::ui::ContentSize;
 use bevy_cobweb::prelude::*;
@@ -23,19 +23,20 @@ fn insert_text_line(
 {
     // Get font.
     let request = line.font.as_ref().unwrap_or(&*default_font);
-    let mut font = font_map.get(request);
+    let font_handle = font_map.get(request);
+    let mut font = FontSource::Handle(font_handle.clone());
 
     // Prep localization.
     // - We need to manually localize inserted text in case the text line is hot reloaded into an entity that
     //   already has Text (i.e. because auto-localization won't occur).
     // TODO: future localization rework should make this no longer necessary
-    if line.text.as_str() != TEXT_LINE_DEFAULT_TEXT {
-        if let Ok(mut localized) = localized.get_mut(entity) {
-            localized.set_localization(line.text.as_str());
-            //todo: what happens if line.font is None? it should use bevy's default font
-            localized.localization_mut().set_font_backup(font.clone());
-            localized.localize(&localizer, &font_map, &mut line.text, &mut font);
-        }
+    if line.text.as_str() != TEXT_LINE_DEFAULT_TEXT
+        && let Ok(mut localized) = localized.get_mut(entity)
+    {
+        localized.set_localization(line.text.as_str());
+        //todo: what happens if line.font is None? it should use bevy's default font
+        localized.localization_mut().set_font_backup(font_handle);
+        localized.localize(&localizer, &font_map, &mut line.text, &mut font);
     }
 
     // Add text to entity.
@@ -44,7 +45,7 @@ fn insert_text_line(
     ec.try_insert((
         Text(line.text),
         TextLayout { justify: line.justify, linebreak: line.linebreak },
-        TextFont { font, font_size: line.size, ..default() },
+        TextFont { font, font_size: FontSize::Px(line.size), ..default() },
         lineheight,
     ));
 }
@@ -109,7 +110,7 @@ pub struct TextLine
     /// See [`DefaultFont`] for the font used if this is not set.
     #[reflect(default)]
     pub font: Option<FontRequest>,
-    /// The desired font size.
+    /// The desired font size in logical pixels.
     ///
     /// Defaults to `25.0`.
     #[reflect(default = "TextLine::default_font_size")]
@@ -221,7 +222,7 @@ impl StaticAttribute for TextLine
 
 //-------------------------------------------------------------------------------------------------------------------
 
-/// Instruction for setting the font size of a [`TextLine`] on an entity.
+/// Instruction for setting the font size in logical pixels of a [`TextLine`] on an entity.
 ///
 /// If ordered before a [`TextLine`] instruction, then this instruction will be overridden by the
 /// [`TextLine::size`] field.
@@ -241,16 +242,16 @@ impl Instruction for TextLineSize
         world.syscall(
             (entity, self.0),
             |In((id, size)): In<(Entity, f32)>, mut c: Commands, mut editor: TextEditor| {
-                let Some((_, text_font, _, _)) = editor.root(id) else {
+                let Some((_, text_font, _, _, _)) = editor.root(id) else {
                     if let Ok(mut ec) = c.get_entity(id) {
                         ec.try_insert((
                             Text(TextLine::default_text()),
-                            TextFont { font_size: size, ..default() },
+                            TextFont { font_size: FontSize::Px(size), ..default() },
                         ));
                     }
                     return;
                 };
-                text_font.font_size = size;
+                text_font.font_size = FontSize::Px(size);
             },
         );
     }
@@ -264,6 +265,9 @@ impl Instruction for TextLineSize
                 TextLayout,
                 TextFont,
                 TextColor,
+                LineHeight,
+                LetterSpacing,
+                FontHinting,
                 TextNodeFlags,
                 ContentSize,
                 ComputedTextBlock,
@@ -300,7 +304,7 @@ impl Instruction for TextLineColor
         world.syscall(
             (entity, self.0),
             |In((id, color)): In<(Entity, Color)>, mut c: Commands, mut editor: TextEditor| {
-                let Some((_, _, text_color, _)) = editor.root(id) else {
+                let Some((_, _, text_color, _, _)) = editor.root(id) else {
                     if let Ok(mut ec) = c.get_entity(id) {
                         ec.try_insert((Text(TextLine::default_text()), TextColor(color)));
                     }

@@ -122,6 +122,8 @@ struct RevertCommand
 #[cfg(feature = "hot_reload")]
 impl Command for RevertCommand
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
         (self.reverter)(self.entity, world);
@@ -140,6 +142,8 @@ struct NodeBuildCommand
 
 impl Command for NodeBuildCommand
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
         (self.callback)(world, self.entity, self.loadable, self.scene_ref);

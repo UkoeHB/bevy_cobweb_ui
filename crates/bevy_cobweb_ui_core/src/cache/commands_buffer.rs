@@ -31,6 +31,8 @@ struct CommandLoadCommand
 
 impl Command for CommandLoadCommand
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
         (self.callback)(world, self.loadable, self.scene_ref);

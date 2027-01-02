@@ -3,7 +3,7 @@ name = "bevy_cobweb_ui"
 description = "UI framework for the bevy game engine"
 authors = ["koe <ukoe@protonmail.com>"]
 version = "0.24.0"
-edition = "2021"
+edition = "2024"
 keywords = ["gamedev", "reactive", "ui"]
 license = "MIT OR Apache-2.0"
 readme = "README.md"
@@ -79,16 +79,16 @@ serde_yaml = { version = "0.9" }
 unic-langid = { version = "0.9" }
 
 # Local sub-crates
-bevy_cobweb_ui_derive = { path = "crates/bevy_cobweb_ui_derive", version = "0.5.0" }
-cob_sickle_math = { path = "crates/sickle_math", version = "0.10.0" }
-cob_sickle_ui_scaffold = { path = "crates/sickle_ui_scaffold", version = "0.10.0" }
-cobweb_asset_format = { path = "crates/cobweb_asset_format", version = "0.4.0", default-features = false, features = ["full"] }
-bevy_cobweb_ui_core = { path = "crates/bevy_cobweb_ui_core", version = "0.4.0", default-features = false, features = ["ui"] }
+bevy_cobweb_ui_derive = { path = "crates/bevy_cobweb_ui_derive", version = "0.6.0" }
+cob_sickle_math = { path = "crates/sickle_math", version = "0.11.0" }
+cob_sickle_ui_scaffold = { path = "crates/sickle_ui_scaffold", version = "0.11.0" }
+cobweb_asset_format = { path = "crates/cobweb_asset_format", version = "0.5.0", default-features = false, features = ["full"] }
+bevy_cobweb_ui_core = { path = "crates/bevy_cobweb_ui_core", version = "0.5.0", default-features = false, features = ["ui"] }
 
 [workspace.dependencies]
-bevy_cobweb = { version = "0.19" }
+bevy_cobweb = { version = "0.20" }
 #bevy_cobweb = { git = "https://github.com/UkoeHB/bevy_cobweb", rev = "19c66ab" }
-bevy_slow_text_outline = { version = "0.4", default-features = false }
+bevy_slow_text_outline = { version = "0.5", default-features = false }
 dyn-clone = { version = "1.0" }
 nom = { version = "7.1" }
 nom_locate = { version = "4.2" }
@@ -100,7 +100,7 @@ tracing = { version = "0.1" }
 wasm-timer = { version = "0.2" }
 
 [workspace.dependencies.bevy]
-version = "0.18"
+version = "0.19"
 default-features = false
 features = [
   "std",
@@ -119,11 +119,12 @@ features = [
   "default_font",
   "png",
   "x11",
-  "wav"
+  "wav",
+  "debug" #TODO: remove me
 ]
 
 [dev-dependencies]
-bevy = { version = "0.18", default-features = false, features = [
+bevy = { version = "0.19", default-features = false, features = [
   "serialize",
 
   # AssetEvents for AudioSource are not registered if no audio types are included

@@ -485,6 +485,8 @@ pub struct LoadLocalizedImages(pub Vec<LocalizedImage>);
 
 impl Command for LoadLocalizedImages
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_localized_images);
@@ -501,6 +503,8 @@ pub struct LoadImages(pub Vec<String>);
 
 impl Command for LoadImages
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_images);

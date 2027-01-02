@@ -169,6 +169,8 @@ pub struct ApplyStaticStyleAttribute
 
 impl EntityCommand for ApplyStaticStyleAttribute
 {
+    type Out = ();
+
     fn apply(self, e: EntityWorldMut)
     {
         let id = e.id();
@@ -187,6 +189,8 @@ pub struct ApplyResponsiveStyleAttribute
 
 impl EntityCommand for ApplyResponsiveStyleAttribute
 {
+    type Out = ();
+
     fn apply(self, e: EntityWorldMut)
     {
         let id = e.id();
@@ -205,6 +209,8 @@ pub struct ApplyAnimatedStyleAttribute
 
 impl EntityCommand for ApplyAnimatedStyleAttribute
 {
+    type Out = ();
+
     fn apply(self, e: EntityWorldMut)
     {
         let id = e.id();

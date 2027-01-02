@@ -15,18 +15,23 @@ pub struct SaveEditor;
 
 impl Command for SaveEditor
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
-        world.resource_scope::<CobEditor, ()>(|world: &mut World, mut editor: Mut<CobEditor>| {
-            world.resource_scope::<CobAssetCache, ()>(|world: &mut World, mut cob_cache: Mut<CobAssetCache>| {
-                world.resource_scope::<CobHashRegistry, ()>(
-                    |world: &mut World, registry: Mut<CobHashRegistry>| {
-                        let mut c = world.commands();
-                        editor.save(&mut c, &mut cob_cache, &registry);
-                    },
-                );
-            });
-        });
+        let mut editor = world.remove_resource::<CobEditor>().expect("editor exists");
+        let mut cob_cache = world.remove_resource::<CobAssetCache>().expect("asset cache exists");
+        let registry = world.remove_resource::<CobHashRegistry>().expect("registry exists");
+
+        let mut c = world.commands();
+        editor.save(&mut c, &mut cob_cache, &registry);
+
+        world.insert_resource(editor);
+        world.insert_resource(cob_cache);
+        world.insert_resource(registry);
+
+        // Do this after reinserting resources to ensure event reactors don't crash.
+        world.flush();
     }
 }
 
@@ -42,6 +47,8 @@ pub struct SubmitPatch
 
 impl Command for SubmitPatch
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
         let editor_ref = self.editor_ref;
@@ -53,6 +60,8 @@ impl Command for SubmitPatch
             return;
         }
 
+        // Note: Only one resource_scope means we don't need to worry about command flushing causing event
+        // reactors to try and access missing resources.
         world.resource_scope::<CobEditor, ()>(|world: &mut World, mut editor: Mut<CobEditor>| {
             // Get the file id.
             let SceneFile::File(file) = editor_ref.scene_ref.file.clone() else {

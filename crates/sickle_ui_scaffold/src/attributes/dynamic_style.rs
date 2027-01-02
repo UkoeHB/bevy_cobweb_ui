@@ -363,7 +363,7 @@ impl DynamicStyle
             };
 
             let ContextStyleAttribute {
-                attribute: DynamicStyleAttribute::Animated { ref mut controller, attribute },
+                attribute: DynamicStyleAttribute::Animated { controller, attribute },
                 ..
             } = context_attribute
             else {

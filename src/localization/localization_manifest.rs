@@ -325,6 +325,8 @@ pub struct LoadLocalizationManifest
 
 impl Command for LoadLocalizationManifest
 {
+    type Out = ();
+
     fn apply(mut self, world: &mut World)
     {
         let default_meta = match LocalizationMeta::try_from(self.default) {

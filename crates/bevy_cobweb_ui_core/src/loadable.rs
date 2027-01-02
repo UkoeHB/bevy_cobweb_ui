@@ -99,6 +99,8 @@ impl<T: Instruction> Instruction for Multi<T>
 
 impl<T: Command + Loadable> Command for Multi<T>
 {
+    type Out = ();
+
     fn apply(mut self, world: &mut World)
     {
         for item in self.0.drain(..) {
@@ -150,6 +152,8 @@ impl<T> Command for Splat<T>
 where
     T: Splattable + Command,
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
         T::splat(self.0).apply(world);

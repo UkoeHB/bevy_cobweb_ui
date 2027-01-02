@@ -598,6 +598,8 @@ struct RemoveDeadScrollBase;
 
 impl EntityCommand for RemoveDeadScrollBase
 {
+    type Out = ();
+
     fn apply(self, mut emut: EntityWorldMut)
     {
         let Some(old_scroll_base) = emut.take::<ComputedScrollBase>() else { return };

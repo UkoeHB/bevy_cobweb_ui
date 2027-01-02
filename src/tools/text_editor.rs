@@ -2,7 +2,7 @@ use std::fmt::Debug;
 pub use std::fmt::Write; // Re-export this for `TextEditor::write`.
 use std::ops::DerefMut;
 
-use bevy::ecs::system::SystemParam;
+use bevy::{ecs::system::SystemParam, text::LetterSpacing};
 use bevy::prelude::*;
 use bevy::text::LineHeight;
 
@@ -33,11 +33,11 @@ impl<'w, 's> TextEditor<'w, 's>
     pub fn root(
         &mut self,
         root_entity: impl Into<Entity>,
-    ) -> Option<(&mut String, &mut TextFont, &mut Color, &mut LineHeight)>
+    ) -> Option<(&mut String, &mut TextFont, &mut Color, &mut LineHeight, &mut LetterSpacing)>
     {
         let root_entity: Entity = root_entity.into();
         self.span(root_entity, 0)
-            .map(|(_, t, f, c, l)| (t, f, c, l))
+            .map(|(_, t, f, c, l, s)| (t, f, c, l, s))
     }
 
     /// Gets information for a text span in a text block.
@@ -47,18 +47,19 @@ impl<'w, 's> TextEditor<'w, 's>
         &mut self,
         root_entity: impl Into<Entity>,
         span: usize,
-    ) -> Option<(Entity, &mut String, &mut TextFont, &mut Color, &mut LineHeight)>
+    ) -> Option<(Entity, &mut String, &mut TextFont, &mut Color, &mut LineHeight, &mut LetterSpacing)>
     {
         let root_entity: Entity = root_entity.into();
         self.writer
             .get(root_entity, span)
-            .map(|(e, _, t, f, c, l)| {
+            .map(|(e, _, t, f, c, l, s)| {
                 (
                     e,
                     t.into_inner(),
                     f.into_inner(),
                     c.into_inner().deref_mut(),
                     l.into_inner(),
+                    s.into_inner()
                 )
             })
     }
@@ -92,7 +93,7 @@ impl<'w, 's> TextEditor<'w, 's>
     ) -> bool
     {
         let root_entity: Entity = root_entity.into();
-        let Some((_, _, mut text, mut text_font, _, _)) = self.writer.get(root_entity, span) else {
+        let Some((_, _, mut text, mut text_font, _, _, _)) = self.writer.get(root_entity, span) else {
             tracing::warn!("failed writing to text span {span} of text block {root_entity:?}, entity not found");
             return false;
         };
@@ -148,7 +149,7 @@ impl<'w, 's> TextEditor<'w, 's>
     {
         let root_entity: Entity = root_entity.into();
         let font = font.into();
-        let Some((_, _, _, mut text_font, _, _)) = self.writer.get(root_entity, span) else {
+        let Some((_, _, _, mut text_font, _, _, _)) = self.writer.get(root_entity, span) else {
             tracing::warn!("failed setting font {font:?} on text span {span} of text block {root_entity:?}, \
                 root entity not found");
             return false;
@@ -161,7 +162,7 @@ impl<'w, 's> TextEditor<'w, 's>
         }
 
         // Set the requested font.
-        text_font.font = font.clone();
+        text_font.font = FontSource::Handle(font.clone());
 
         // Handle localization.
         if let Ok(mut localized) = self.localized.get_mut(root_entity) {
@@ -182,7 +183,12 @@ impl<'w, 's> TextEditor<'w, 's>
             }
 
             // Update the font.
-            loc_span.update_font(&self.fonts, &mut text_font.font);
+            let FontSource::Handle(font) = &mut text_font.font else {
+                tracing::warn!("failed setting font {font:?} on text span {span} of text block {root_entity:?}, font \
+                    is not a handle: {:?}", text_font.font);
+                return false;
+            };
+            loc_span.update_font(&self.fonts, font);
         }
 
         true
@@ -198,12 +204,12 @@ impl<'w, 's> TextEditor<'w, 's>
     pub fn set_span_font_size(&mut self, root_entity: impl Into<Entity>, span: usize, size: f32)
     {
         let root_entity: Entity = root_entity.into();
-        let Some((_, _, _, mut text_font, _, _)) = self.writer.get(root_entity, span) else {
+        let Some((_, _, _, mut text_font, _, _, _)) = self.writer.get(root_entity, span) else {
             tracing::warn!("failed setting font size {size:?} on text span {span} of text block {root_entity:?}, \
                 root entity not found");
             return;
         };
-        text_font.font_size = size;
+        text_font.font_size = FontSize::Px(size);
     }
 
     /// Sets the font color on the first text span of a text block.
@@ -216,7 +222,7 @@ impl<'w, 's> TextEditor<'w, 's>
     pub fn set_span_font_color(&mut self, root_entity: impl Into<Entity>, span: usize, color: Color)
     {
         let root_entity: Entity = root_entity.into();
-        let Some((_, _, _, _, mut text_color, _)) = self.writer.get(root_entity, span) else {
+        let Some((_, _, _, _, mut text_color, _, _)) = self.writer.get(root_entity, span) else {
             tracing::warn!("failed setting font color {color:?} on text span {span} of text block {root_entity:?}, \
                 root entity not found");
             return;

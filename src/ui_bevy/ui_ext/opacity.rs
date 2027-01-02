@@ -331,7 +331,7 @@ fn restore_opacity(
         }
         if has_text {
             let mut idx = 0;
-            text_writer.for_each_until(entity, |_, _, _, _, mut color: Mut<'_, TextColor>, _| {
+            text_writer.for_each_until(entity, |_, _, _, _, mut color: Mut<'_, TextColor>, _, _| {
                 let Some(restorable) = restorable.text.get(idx) else {
                     return false;
                 };

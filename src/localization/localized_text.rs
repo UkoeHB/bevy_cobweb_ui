@@ -24,7 +24,7 @@ fn relocalize_text(
     for (entity, mut localized) in localized_text.iter_mut() {
         let mut idx = 0;
 
-        writer.for_each(entity, |_, _, mut text, mut font, _, _| {
+        writer.for_each(entity, |_, _, mut text, mut font, _, _, _| {
             localized.localize_span(&localizer, &fonts, &mut *text, &mut font.font, idx);
             idx += 1;
         });
@@ -50,7 +50,8 @@ fn handle_font_refresh(
             let this_idx = idx;
             idx += 1;
             let Some(loc_span) = localized.localization_for_span_mut(this_idx) else { return };
-            loc_span.update_font(&fonts, &mut font.font);
+            let FontSource::Handle(font) = &mut font.font else { return };
+            loc_span.update_font(&fonts, font);
         });
     }
 }
@@ -71,7 +72,7 @@ fn handle_new_localized_text(
     for (entity, mut localized) in localized_text.iter_mut() {
         let mut idx = 0;
 
-        writer.for_each(entity, |_, _, mut text, mut font, _, _| {
+        writer.for_each(entity, |_, _, mut text, mut font, _, _, _| {
             let this_idx = idx;
             idx += 1;
 
@@ -278,7 +279,7 @@ impl LocalizedText
         localizer: &TextLocalizer,
         fonts: &FontMap,
         target: &mut String,
-        font: &mut Handle<Font>,
+        font: &mut FontSource,
     ) -> bool
     {
         self.localize_span(localizer, fonts, target, font, 0)
@@ -294,10 +295,15 @@ impl LocalizedText
         localizer: &TextLocalizer,
         fonts: &FontMap,
         target: &mut String,
-        font: &mut Handle<Font>,
+        font: &mut FontSource,
         span: usize,
     ) -> bool
     {
+        let FontSource::Handle(font) = font else {
+            tracing::warn!("tried to localize text span {span} of an entity, but font on entity is not a handle: {:?}", font);
+            return false;
+        };
+
         let Some(loc_span) = self.localization_for_span_mut(span) else {
             tracing::warn!("tried to localize text span {span} of an entity, but no localization template is \
                 available for this span");

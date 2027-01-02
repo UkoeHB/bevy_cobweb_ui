@@ -38,10 +38,8 @@ async fn load_ftl_bundle_contents(
             }
         }
         let loaded = load_context
-            .loader()
-            .immediate()
-            .with_unknown_type()
-            .load(path)
+            .load_builder()
+            .load_untyped_value(path)
             .await?;
         let resource = loaded.take::<FtlResource>().unwrap();
         if let Err(errors) = bundle.add_resource(resource.0) {

@@ -110,6 +110,8 @@ pub struct LoadTextureAtlasLayouts(pub Vec<LoadedTextureAtlasLayout>);
 
 impl Command for LoadTextureAtlasLayouts
 {
+    type Out = ();
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_texture_atlas_layouts);

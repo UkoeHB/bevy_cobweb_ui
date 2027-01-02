@@ -826,6 +826,12 @@ pub struct Dims
     /// See [`Self::top`].
     #[reflect(default)]
     pub right: Val,
+    /// Determines if width/height/min_width/etc. fields control just the content box or take into account padding
+    /// and the border.
+    ///
+    /// Defaults to [`BozSizing::Border`].
+    #[reflect(default)]
+    pub box_sizing: BoxSizing,
 }
 
 impl Dims
@@ -845,6 +851,7 @@ impl Dims
         node.right = self.right;
         node.top = self.top;
         node.bottom = self.bottom;
+        node.box_sizing = self.box_sizing;
     }
 
     fn default_top() -> Val
@@ -874,6 +881,7 @@ impl Default for Dims
             bottom: Default::default(),
             left: Dims::default_left(),
             right: Default::default(),
+            box_sizing: Default::default(),
         }
     }
 }
@@ -966,6 +974,11 @@ pub struct FlexContent
     /// This is essentially a fixed gap inserted between children on the main axis, or lines on the cross axis.
     #[reflect(default)]
     pub row_gap: Val,
+    /// Controls whether text on this node goes left-to-right (e.g. English) or right-to-left.
+    ///
+    /// Defaults to [`InlineDirection::Ltr`].
+    #[reflect(default)]
+    pub direction: InlineDirection,
 }
 
 impl FlexContent
@@ -983,6 +996,7 @@ impl FlexContent
         node.align_items = self.justify_cross.into();
         node.column_gap = self.column_gap;
         node.row_gap = self.row_gap;
+        node.direction = self.direction;
     }
 
     fn default_flex_wrap() -> FlexWrap
@@ -1007,6 +1021,7 @@ impl Default for FlexContent
             justify_cross: Default::default(),
             column_gap: Default::default(),
             row_gap: Default::default(),
+            direction: Default::default(),
         }
     }
 }
@@ -1178,6 +1193,11 @@ pub struct GridContent
     /// See [`Node::grid_template_columns`].
     #[reflect(default)]
     pub grid_template_columns: Vec<RepeatedGridVal>,
+    /// Controls if cells are filled left-to-right or right-to-left.
+    ///
+    /// Defaults to [`InlineDirection::Ltr`].
+    #[reflect(default)]
+    pub direction: InlineDirection,
 }
 
 impl GridContent
@@ -1206,6 +1226,7 @@ impl GridContent
             .drain(..)
             .map(|v| v.into())
             .collect();
+        node.direction = self.direction;
     }
 }
 
@@ -1227,6 +1248,7 @@ impl Default for GridContent
             grid_auto_columns: Default::default(),
             grid_template_rows: Default::default(),
             grid_template_columns: Default::default(),
+            direction: Default::default(),
         }
     }
 }
@@ -1349,6 +1371,9 @@ pub struct AbsoluteNode
     /// See [`Dims::right`].
     #[reflect(default)]
     pub right: Val,
+    /// See [`Dims::box_sizing`].
+    #[reflect(default)]
+    pub box_sizing: BoxSizing,
 
     // CONTENT FLEX
     /// See [`FlexContent::clipping`].
@@ -1381,6 +1406,9 @@ pub struct AbsoluteNode
     /// See [`FlexContent::row_gap`].
     #[reflect(default)]
     pub row_gap: Val,
+    /// See [`FlexContent::direction`].
+    #[reflect(default)]
+    pub direction: InlineDirection,
 }
 
 impl Into<Node> for AbsoluteNode
@@ -1403,6 +1431,7 @@ impl Into<Node> for AbsoluteNode
             bottom: self.bottom,
             left: self.left,
             right: self.right,
+            box_sizing: self.box_sizing,
         }
         .set_in_node(&mut node);
         FlexContent {
@@ -1416,6 +1445,7 @@ impl Into<Node> for AbsoluteNode
             justify_cross: self.justify_cross,
             column_gap: self.column_gap,
             row_gap: self.row_gap,
+            direction: self.direction,
         }
         .set_in_node(&mut node);
         node
@@ -1520,6 +1550,9 @@ pub struct FlexNode
     /// See [`Dims::right`].
     #[reflect(default)]
     pub right: Val,
+    /// See [`Dims::box_sizing`].
+    #[reflect(default)]
+    pub box_sizing: BoxSizing,
 
     // CONTENT
     /// See [`FlexContent::clipping`].
@@ -1552,6 +1585,9 @@ pub struct FlexNode
     /// See [`FlexContent::row_gap`].
     #[reflect(default)]
     pub row_gap: Val,
+    /// See [`FlexContent::direction`].
+    #[reflect(default)]
+    pub direction: InlineDirection,
 
     // SELF FLEX
     /// See [`SelfFlex::margin`].
@@ -1591,6 +1627,7 @@ impl Into<Node> for FlexNode
             bottom: self.bottom,
             left: self.left,
             right: self.right,
+            box_sizing: self.box_sizing,
         }
         .set_in_node(&mut node);
         FlexContent {
@@ -1604,6 +1641,7 @@ impl Into<Node> for FlexNode
             justify_cross: self.justify_cross,
             column_gap: self.column_gap,
             row_gap: self.row_gap,
+            direction: self.direction,
         }
         .set_in_node(&mut node);
         SelfFlex {
@@ -1708,6 +1746,9 @@ pub struct AbsoluteGridNode
     /// See [`Dims::right`].
     #[reflect(default)]
     pub right: Val,
+    /// See [`Dims::box_sizing`].
+    #[reflect(default)]
+    pub box_sizing: BoxSizing,
 
     // CONTENT
     /// See [`GridContent::clipping`].
@@ -1749,6 +1790,9 @@ pub struct AbsoluteGridNode
     /// See [`GridContent::grid_template_rows`].
     #[reflect(default)]
     pub grid_template_columns: Vec<RepeatedGridVal>,
+    /// See [`GridContent::direction`].
+    #[reflect(default)]
+    pub direction: InlineDirection,
 }
 
 impl Into<Node> for AbsoluteGridNode
@@ -1771,6 +1815,7 @@ impl Into<Node> for AbsoluteGridNode
             bottom: self.bottom,
             left: self.left,
             right: self.right,
+            box_sizing: self.box_sizing,
         }
         .set_in_node(&mut node);
         GridContent {
@@ -1787,6 +1832,7 @@ impl Into<Node> for AbsoluteGridNode
             grid_auto_columns: self.grid_auto_columns,
             grid_template_rows: self.grid_template_rows,
             grid_template_columns: self.grid_template_columns,
+            direction: self.direction,
         }
         .set_in_node(&mut node);
 
@@ -1884,6 +1930,9 @@ pub struct GridNode
     /// See [`Dims::right`].
     #[reflect(default)]
     pub right: Val,
+    /// See [`Dims::box_sizing`].
+    #[reflect(default)]
+    pub box_sizing: BoxSizing,
 
     // CONTENT
     /// See [`GridContent::clipping`].
@@ -1925,6 +1974,9 @@ pub struct GridNode
     /// See [`GridContent::grid_template_rows`].
     #[reflect(default)]
     pub grid_template_columns: Vec<RepeatedGridVal>,
+    /// See [`GridContent::direction`].
+    #[reflect(default)]
+    pub direction: InlineDirection,
 
     // SELF GRID
     /// See [`SelfGrid::margin`].
@@ -1961,6 +2013,7 @@ impl Into<Node> for GridNode
             bottom: self.bottom,
             left: self.left,
             right: self.right,
+            box_sizing: self.box_sizing,
         }
         .set_in_node(&mut node);
         GridContent {
@@ -1977,6 +2030,7 @@ impl Into<Node> for GridNode
             grid_auto_columns: self.grid_auto_columns,
             grid_template_rows: self.grid_template_rows,
             grid_template_columns: self.grid_template_columns,
+            direction: self.direction,
         }
         .set_in_node(&mut node);
         SelfGrid {

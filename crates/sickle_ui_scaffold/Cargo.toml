@@ -1,7 +1,7 @@
 [package]
 name = "cob_sickle_ui_scaffold"
-version = "0.10.0"
-edition = "2021"
+version = "0.11.0"
+edition = "2024"
 description = "Scaffolding framework for sickle_ui"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/UkoeHB/bevy_cobweb_ui"
@@ -11,7 +11,7 @@ dev = ["bevy/dynamic_linking"]
 disable-ui-context-placeholder-warn = []
 
 [dependencies]
-cob_sickle_math = { path = "../sickle_math", version = "0.10.0" }
+cob_sickle_math = { path = "../sickle_math", version = "0.11.0" }
 
 bevy.workspace = true
 dyn-clone.workspace = true

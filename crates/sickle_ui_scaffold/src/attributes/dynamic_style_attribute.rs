@@ -66,7 +66,7 @@ impl DynamicStyleAttribute
 
     pub fn controller(&self) -> Result<&DynamicStyleController, &'static str>
     {
-        let DynamicStyleAttribute::Animated { ref controller, .. } = self else {
+        let DynamicStyleAttribute::Animated { controller, .. } = self else {
             return Err("DynamicStyleAttribute isn't animated!");
         };
 
@@ -75,7 +75,7 @@ impl DynamicStyleAttribute
 
     pub fn controller_mut(&mut self) -> Result<&mut DynamicStyleController, &'static str>
     {
-        let DynamicStyleAttribute::Animated { ref mut controller, .. } = self else {
+        let DynamicStyleAttribute::Animated { controller, .. } = self else {
             return Err("DynamicStyleAttribute isn't animated!");
         };
 

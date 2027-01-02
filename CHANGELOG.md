@@ -2,6 +2,13 @@
 
 ##
 
+- Update to bevy v0.19.
+    - Update to 2024 rust edition.
+    - Add `Node::box_sizing` and `Node::direction` to node wrappers.
+
+
+## 0.24.0
+
 - Update to bevy v0.18.
     - Add `TextLine::lineheight` field for bevy's `LineHeight` component.
     - Change `SliceRect` fields to `min_inset/max_inset` to match bevy's `BorderRect`.

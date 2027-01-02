@@ -76,6 +76,9 @@ pub struct LoadedImageNode
     /// Whether to flip the image on its y axis.
     #[reflect(default)]
     pub flip_y: bool,
+    /// Which of the node's 'boxes' to put the image in. Includes content/padding/border boxes.
+    #[reflect(default)]
+    pub visual_box: VisualBox,
 }
 
 impl LoadedImageNode
@@ -102,6 +105,7 @@ impl LoadedImageNode
             flip_y: self.flip_y,
             rect: self.rect,
             image_mode: self.mode.unwrap_or_default().into(),
+            visual_box: self.visual_box,
         }
     }
 

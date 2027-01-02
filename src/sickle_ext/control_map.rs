@@ -321,6 +321,8 @@ struct RemoveDeadControlMap;
 
 impl EntityCommand for RemoveDeadControlMap
 {
+    type Out = ();
+
     fn apply(self, mut emut: EntityWorldMut)
     {
         let Some(mut old_control_map) = emut.take::<ControlMap>() else { return };
@@ -345,6 +347,8 @@ struct RefreshControlledStyles;
 
 impl EntityCommand for RefreshControlledStyles
 {
+    type Out = ();
+
     fn apply(self, emut: EntityWorldMut)
     {
         let entity = emut.id();

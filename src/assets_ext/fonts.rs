@@ -806,9 +806,9 @@ pub struct FontVariant
     /// Path to the font asset.
     pub path: String,
     #[reflect(default)]
-    pub width: FontWidth,
+    pub width: crate::prelude::FontWidth,
     #[reflect(default)]
-    pub style: FontStyle,
+    pub style: crate::prelude::FontStyle,
     #[reflect(default)]
     pub weight: crate::prelude::FontWeight,
 }
@@ -844,6 +844,8 @@ pub struct LoadLocalizedFonts(pub Vec<LocalizedFont>);
 
 impl Command for LoadLocalizedFonts
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_localized_fonts);
@@ -867,6 +869,8 @@ pub struct LoadFonts(pub Vec<SmolStr>);
 
 impl Command for LoadFonts
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_fonts);
@@ -887,6 +891,8 @@ pub struct RegisterFontFamilies(pub Vec<RegisterFontFamily>);
 
 impl Command for RegisterFontFamilies
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, register_font_families);

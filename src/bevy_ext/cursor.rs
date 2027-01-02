@@ -226,6 +226,8 @@ pub struct PrimaryCursor(pub LoadableCursor);
 
 impl Command for PrimaryCursor
 {
+    type Out = ();
+ 
     fn apply(self, world: &mut World)
     {
         world.resource_mut::<CursorSource>().primary = Some(self.0);
