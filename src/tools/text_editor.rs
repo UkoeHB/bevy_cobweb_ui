@@ -3,8 +3,8 @@ pub use std::fmt::Write; // Re-export this for `TextEditor::write`.
 use std::ops::DerefMut;
 
 use bevy::ecs::system::SystemParam;
-use bevy::text::LineHeight;
 use bevy::prelude::*;
+use bevy::text::LineHeight;
 
 use crate::prelude::{FontMap, FontRequest, LocalizedText, TextLocalizer};
 
@@ -30,10 +30,14 @@ impl<'w, 's> TextEditor<'w, 's>
     /// Gets information for the first text span in a text block.
     ///
     /// Returns `Err` if the text block could not be found.
-    pub fn root(&mut self, root_entity: impl Into<Entity>) -> Option<(&mut String, &mut TextFont, &mut Color, &mut LineHeight)>
+    pub fn root(
+        &mut self,
+        root_entity: impl Into<Entity>,
+    ) -> Option<(&mut String, &mut TextFont, &mut Color, &mut LineHeight)>
     {
         let root_entity: Entity = root_entity.into();
-        self.span(root_entity, 0).map(|(_, t, f, c, l)| (t, f, c, l))
+        self.span(root_entity, 0)
+            .map(|(_, t, f, c, l)| (t, f, c, l))
     }
 
     /// Gets information for a text span in a text block.
@@ -48,7 +52,15 @@ impl<'w, 's> TextEditor<'w, 's>
         let root_entity: Entity = root_entity.into();
         self.writer
             .get(root_entity, span)
-            .map(|(e, _, t, f, c, l)| (e, t.into_inner(), f.into_inner(), c.into_inner().deref_mut(), l.into_inner()))
+            .map(|(e, _, t, f, c, l)| {
+                (
+                    e,
+                    t.into_inner(),
+                    f.into_inner(),
+                    c.into_inner().deref_mut(),
+                    l.into_inner(),
+                )
+            })
     }
 
     /// Overwrites the text on the first text span in a text block.

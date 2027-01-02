@@ -22,10 +22,7 @@ impl Into<BorderRect> for SliceRect
 {
     fn into(self) -> BorderRect
     {
-        BorderRect {
-            min_inset: self.min_inset,
-            max_inset: self.max_inset,
-        }
+        BorderRect { min_inset: self.min_inset, max_inset: self.max_inset }
     }
 }
 

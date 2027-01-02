@@ -45,7 +45,7 @@ fn insert_text_line(
         Text(line.text),
         TextLayout { justify: line.justify, linebreak: line.linebreak },
         TextFont { font, font_size: line.size, ..default() },
-        lineheight
+        lineheight,
     ));
 }
 
@@ -64,7 +64,8 @@ pub enum LineHeightImpl
 
 impl From<LineHeight> for LineHeightImpl
 {
-    fn from(value: LineHeight) -> Self {
+    fn from(value: LineHeight) -> Self
+    {
         match value {
             LineHeight::Px(v) => Self::Px(v),
             LineHeight::RelativeToFont(v) => Self::RelativeToFont(v),
@@ -74,7 +75,8 @@ impl From<LineHeight> for LineHeightImpl
 
 impl Into<LineHeight> for LineHeightImpl
 {
-    fn into(self) -> LineHeight {
+    fn into(self) -> LineHeight
+    {
         match self {
             Self::Px(v) => LineHeight::Px(v),
             Self::RelativeToFont(v) => LineHeight::RelativeToFont(v),
@@ -84,7 +86,8 @@ impl Into<LineHeight> for LineHeightImpl
 
 impl Default for LineHeightImpl
 {
-    fn default() -> Self {
+    fn default() -> Self
+    {
         LineHeight::default().into()
     }
 }
@@ -417,15 +420,17 @@ impl AnimatedAttribute for AddTextShadow
 
 impl Into<TextShadow> for AddTextShadow
 {
-    fn into(self) -> TextShadow {
-        TextShadow{ offset: self.offset, color: self.color }
+    fn into(self) -> TextShadow
+    {
+        TextShadow { offset: self.offset, color: self.color }
     }
 }
 
 impl From<TextShadow> for AddTextShadow
 {
-    fn from(shadow: TextShadow) -> Self {
-        Self{ offset: shadow.offset, color: shadow.color }
+    fn from(shadow: TextShadow) -> Self
+    {
+        Self { offset: shadow.offset, color: shadow.color }
     }
 }
 
