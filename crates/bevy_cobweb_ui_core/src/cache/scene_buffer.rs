@@ -1,8 +1,8 @@
 use std::any::TypeId;
-use std::collections::hash_map::Entry::{Occupied, Vacant};
 use std::collections::HashMap;
 #[cfg(feature = "hot_reload")]
 use std::collections::HashSet;
+use std::collections::hash_map::Entry::{Occupied, Vacant};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use bevy::prelude::*;

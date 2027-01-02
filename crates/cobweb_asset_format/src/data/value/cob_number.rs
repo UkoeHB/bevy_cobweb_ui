@@ -1,8 +1,8 @@
+use nom::Parser;
 use nom::character::complete::char;
 use nom::error::ErrorKind;
 use nom::multi::many0_count;
 use nom::number::complete::{double, recognize_float_parts};
-use nom::Parser;
 
 use crate::prelude::*;
 
@@ -275,7 +275,7 @@ impl CobNumberValue
             let converted = f as f32;
             let diff = ((converted as f64) - f) as f32;
             let diff2 = (converted + diff) - converted; // Check if the diff is 'observable' on the converted
-                                                        // value.
+            // value.
             if diff2.is_subnormal() || diff2 == 0.0 {
                 Some(converted)
             } else {

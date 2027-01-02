@@ -1,8 +1,8 @@
 use std::any::TypeId;
 use std::sync::Arc;
 
-use bevy::reflect::serde::TypedReflectDeserializer;
 use bevy::reflect::TypeRegistry;
+use bevy::reflect::serde::TypedReflectDeserializer;
 use serde::de::DeserializeSeed;
 
 use crate::cob::*;
@@ -50,7 +50,7 @@ pub(super) fn get_loadable_meta<'a>(
 //-------------------------------------------------------------------------------------------------------------------
 
 pub(super) fn get_loadable_value(deserializer: TypedReflectDeserializer, value: &CobLoadable)
-    -> ReflectedLoadable
+-> ReflectedLoadable
 {
     match deserializer.deserialize(value) {
         Ok(value) => ReflectedLoadable::Value(Arc::new(value)),

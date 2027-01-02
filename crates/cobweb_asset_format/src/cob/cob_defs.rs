@@ -1,5 +1,5 @@
-use nom::bytes::complete::tag;
 use nom::Parser;
+use nom::bytes::complete::tag;
 
 use crate::prelude::*;
 

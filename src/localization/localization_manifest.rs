@@ -3,7 +3,7 @@ use std::str::FromStr;
 
 use bevy::prelude::*;
 use bevy_cobweb::prelude::*;
-use fluent_langneg::{negotiate_languages, LanguageIdentifier, LangugeIdentifierParserError, NegotiationStrategy};
+use fluent_langneg::{LanguageIdentifier, LangugeIdentifierParserError, NegotiationStrategy, negotiate_languages};
 
 use crate::prelude::*;
 

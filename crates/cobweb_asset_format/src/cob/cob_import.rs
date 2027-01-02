@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::char;
 use nom::combinator::recognize;
 use nom::multi::many0_count;
 use nom::sequence::{preceded, tuple};
-use nom::Parser;
 use smol_str::SmolStr;
 
 use crate::cob::*;

@@ -528,7 +528,7 @@ impl Plugin for CobEditorBuildPlugin
         // Make editor window.
         let mut resolution = WindowResolution::new(0, 0);
         resolution.set(EDITOR_WIDTH, initial_height); // TODO: don't hard-code the width, and maybe don't fix
-                                                      // height to primary?
+        // height to primary?
         let editor_window = app
             .world_mut()
             .spawn((

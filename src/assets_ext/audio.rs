@@ -5,7 +5,7 @@ use std::sync::Arc;
 use bevy::asset::{AssetLoadFailedEvent, AssetPath};
 use bevy::prelude::*;
 use bevy_cobweb::prelude::*;
-use fluent_langneg::{negotiate_languages, LanguageIdentifier, NegotiationStrategy};
+use fluent_langneg::{LanguageIdentifier, NegotiationStrategy, negotiate_languages};
 use serde::{Deserialize, Serialize};
 
 use crate::prelude::*;
@@ -481,7 +481,7 @@ pub struct LoadLocalizedAudio(pub Vec<LocalizedAudio>);
 impl Command for LoadLocalizedAudio
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_localized_audio_sources);
@@ -499,7 +499,7 @@ pub struct LoadAudio(pub Vec<String>);
 impl Command for LoadAudio
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_audio_sources);

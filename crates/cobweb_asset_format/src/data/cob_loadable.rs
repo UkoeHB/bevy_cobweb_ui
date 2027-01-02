@@ -2,8 +2,8 @@
 use bevy::reflect::serde::TypedReflectSerializer;
 #[cfg(feature = "full")]
 use bevy::reflect::{PartialReflect, Reflect, TypeRegistry};
-use nom::bytes::complete::tag;
 use nom::Parser;
+use nom::bytes::complete::tag;
 use serde::Serialize;
 use smol_str::SmolStr;
 

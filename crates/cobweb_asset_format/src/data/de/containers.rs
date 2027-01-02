@@ -424,11 +424,7 @@ impl<'de> SeqAccess<'de> for WrappedArrayRefDeserializer<'de>
 
     fn size_hint(&self) -> Option<usize>
     {
-        if self.arr.is_some() {
-            Some(1)
-        } else {
-            Some(0)
-        }
+        if self.arr.is_some() { Some(1) } else { Some(0) }
     }
 }
 
@@ -486,11 +482,7 @@ impl<'de> SeqAccess<'de> for WrappedMapRefDeserializer<'de>
 
     fn size_hint(&self) -> Option<usize>
     {
-        if self.map.is_some() {
-            Some(1)
-        } else {
-            Some(0)
-        }
+        if self.map.is_some() { Some(1) } else { Some(0) }
     }
 }
 
@@ -520,11 +512,7 @@ impl<'de> SeqAccess<'de> for WrappedErasedRefDeserializer
 
     fn size_hint(&self) -> Option<usize>
     {
-        if !self.visited {
-            Some(1)
-        } else {
-            Some(0)
-        }
+        if !self.visited { Some(1) } else { Some(0) }
     }
 }
 
@@ -551,11 +539,7 @@ impl<'de> SeqAccess<'de> for WrappedValueRefDeserializer<'de>
 
     fn size_hint(&self) -> Option<usize>
     {
-        if self.val.is_some() {
-            Some(1)
-        } else {
-            Some(0)
-        }
+        if self.val.is_some() { Some(1) } else { Some(0) }
     }
 }
 

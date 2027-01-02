@@ -1,9 +1,9 @@
 use std::borrow::Borrow;
 use std::sync::Arc;
 
+use nom::Parser;
 use nom::bytes::complete::{tag, take_until};
 use nom::sequence::delimited;
-use nom::Parser;
 
 use crate::prelude::*;
 

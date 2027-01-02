@@ -1,6 +1,6 @@
 use serde::de::{DeserializeSeed, EnumAccess, IntoDeserializer, VariantAccess, Visitor};
 
-use super::{visit_map_ref, visit_tuple_ref, visit_wrapped_erased_ref, ErasedNewtypeStruct};
+use super::{ErasedNewtypeStruct, visit_map_ref, visit_tuple_ref, visit_wrapped_erased_ref};
 use crate::prelude::*;
 
 //-------------------------------------------------------------------------------------------------------------------

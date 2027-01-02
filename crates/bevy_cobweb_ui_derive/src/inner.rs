@@ -1,6 +1,6 @@
 use proc_macro2::{Span, TokenStream};
 use quote::quote;
-use syn::{parse_quote, Data, DeriveInput, Type};
+use syn::{Data, DeriveInput, Type, parse_quote};
 
 //-------------------------------------------------------------------------------------------------------------------
 

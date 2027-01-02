@@ -1,6 +1,6 @@
 use bevy::prelude::*;
-use bevy::ui::widget::ImageNodeSize;
 use bevy::ui::ContentSize;
+use bevy::ui::widget::ImageNodeSize;
 use bevy_cobweb::prelude::*;
 
 use crate::prelude::*;

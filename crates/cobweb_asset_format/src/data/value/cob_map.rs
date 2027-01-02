@@ -1,5 +1,5 @@
-use nom::character::complete::char;
 use nom::Parser;
+use nom::character::complete::char;
 use smol_str::SmolStr;
 
 use crate::prelude::*;
@@ -251,7 +251,7 @@ impl CobMapEntry
     {
         let fill = match rc(content, move |c| CobMapKeyValue::try_parse(fill, c))? {
             (CobMapKVParseResult::Success(kv), next_fill, remaining) => {
-                return Ok((CobMapEntryResult::Success(Self::KeyValue(kv)), next_fill, remaining))
+                return Ok((CobMapEntryResult::Success(Self::KeyValue(kv)), next_fill, remaining));
             }
             (CobMapKVParseResult::KeyNoValue(key), next_fill, remaining) => {
                 return match key {

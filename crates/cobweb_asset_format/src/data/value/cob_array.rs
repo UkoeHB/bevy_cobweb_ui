@@ -1,5 +1,5 @@
-use nom::character::complete::char;
 use nom::Parser;
+use nom::character::complete::char;
 
 use crate::prelude::*;
 

@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 use bevy::text::{ComputedTextBlock, LetterSpacing, LineBreak, LineHeight, TextLayoutInfo};
-use bevy::ui::widget::TextNodeFlags;
 use bevy::ui::ContentSize;
+use bevy::ui::widget::TextNodeFlags;
 use bevy_cobweb::prelude::*;
 
 use crate::prelude::*;

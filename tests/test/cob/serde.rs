@@ -479,7 +479,10 @@ fn builtins()
             fr: GridVal::Fraction(1.0),
             minmax: GridVal::MinMax(vec![GridVal::Auto, GridVal::Px(1.0)]),
             repeated_single_auto: RepeatedGridVal(GridValRepetition::Count(1), GridVal::Auto),
-            repeated_many: RepeatedGridVal(GridValRepetition::Count(2), GridVal::Many(vec![GridVal::Auto, GridVal::Px(1.0)])),
+            repeated_many: RepeatedGridVal(
+                GridValRepetition::Count(2),
+                GridVal::Many(vec![GridVal::Auto, GridVal::Px(1.0)]),
+            ),
             color: Color::Srgba(Default::default()),
         },
     );
@@ -500,7 +503,10 @@ fn builtins()
             fr: GridVal::Fraction(1.1),
             minmax: GridVal::MinMax(vec![GridVal::Auto, GridVal::Px(1.1)]),
             repeated_single_auto: RepeatedGridVal(GridValRepetition::Count(1), GridVal::Auto),
-            repeated_many: RepeatedGridVal(GridValRepetition::Count(2), GridVal::Many(vec![GridVal::Auto, GridVal::Px(1.1)])),
+            repeated_many: RepeatedGridVal(
+                GridValRepetition::Count(2),
+                GridVal::Many(vec![GridVal::Auto, GridVal::Px(1.1)]),
+            ),
             color: Color::Srgba(Srgba::RED),
         },
     );

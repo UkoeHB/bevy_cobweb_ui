@@ -1,9 +1,9 @@
+use nom::Parser;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::character::complete::char;
 use nom::combinator::{map, success};
 use nom::sequence::terminated;
-use nom::Parser;
 use smol_str::SmolStr;
 
 use crate::prelude::*;

@@ -5,7 +5,7 @@ use std::sync::Arc;
 use bevy::asset::{AssetLoadFailedEvent, AssetPath};
 use bevy::prelude::*;
 use bevy_cobweb::prelude::*;
-use fluent_langneg::{negotiate_languages, LanguageIdentifier, NegotiationStrategy};
+use fluent_langneg::{LanguageIdentifier, NegotiationStrategy, negotiate_languages};
 use serde::{Deserialize, Serialize};
 
 use crate::prelude::*;
@@ -486,7 +486,7 @@ pub struct LoadLocalizedImages(pub Vec<LocalizedImage>);
 impl Command for LoadLocalizedImages
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_localized_images);
@@ -504,7 +504,7 @@ pub struct LoadImages(pub Vec<String>);
 impl Command for LoadImages
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_images);

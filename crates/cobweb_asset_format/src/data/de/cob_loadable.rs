@@ -2,8 +2,8 @@ use serde::de::{Expected, Visitor};
 use serde::forward_to_deserialize_any;
 
 use super::{
-    visit_array_ref, visit_map_ref, visit_tuple_ref, visit_wrapped_array_ref, visit_wrapped_erased_ref,
-    visit_wrapped_map_ref, visit_wrapped_tuple_ref, EnumRefDeserializer, ErasedNewtypeStruct, MapRefDeserializer,
+    EnumRefDeserializer, ErasedNewtypeStruct, MapRefDeserializer, visit_array_ref, visit_map_ref, visit_tuple_ref,
+    visit_wrapped_array_ref, visit_wrapped_erased_ref, visit_wrapped_map_ref, visit_wrapped_tuple_ref,
 };
 use crate::prelude::*;
 

@@ -5,8 +5,8 @@ use bevy::asset::io::Reader;
 use bevy::asset::{AssetLoader, AsyncReadExt, LoadContext, LoadDirectError};
 use bevy::prelude::*;
 use bevy::reflect::TypePath;
-use fluent::bundle::FluentBundle;
 use fluent::FluentResource;
+use fluent::bundle::FluentBundle;
 use intl_memoizer::concurrent::IntlLangMemoizer;
 use ron::error::SpannedError;
 use serde::{Deserialize, Serialize};
@@ -37,10 +37,7 @@ async fn load_ftl_bundle_contents(
                 path = parent.join(path);
             }
         }
-        let loaded = load_context
-            .load_builder()
-            .load_untyped_value(path)
-            .await?;
+        let loaded = load_context.load_builder().load_untyped_value(path).await?;
         let resource = loaded.take::<FtlResource>().unwrap();
         if let Err(errors) = bundle.add_resource(resource.0) {
             warn_span!("add_ftl_resource").in_scope(|| {

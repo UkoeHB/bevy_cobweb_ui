@@ -1,5 +1,5 @@
-use serde::ser::Impossible;
 use serde::Serialize;
+use serde::ser::Impossible;
 
 use crate::prelude::*;
 

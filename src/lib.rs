@@ -30,7 +30,7 @@ pub mod sickle
 
 pub mod prelude
 {
-    pub use bevy_cobweb::prelude::{CobwebResult, DropErr, OptionToNoneErr, WarnErr, DONE, OK};
+    pub use bevy_cobweb::prelude::{CobwebResult, DONE, DropErr, OK, OptionToNoneErr, WarnErr};
     pub use bevy_cobweb_ui_core::prelude::*;
     pub use bevy_cobweb_ui_core::ui::*;
     pub use bevy_cobweb_ui_derive::*;

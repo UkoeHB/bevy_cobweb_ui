@@ -187,7 +187,7 @@ impl<T: UiBuilderGetId> UiBuilder<'_, T>
     ///
     /// Does nothing if the entity does not exist.
     pub fn observe<E: EntityEvent, B: Bundle, M>(&mut self, system: impl IntoObserverSystem<E, B, M>)
-        -> &mut Self
+    -> &mut Self
     {
         let entity = self.id();
         if let Ok(mut ec) = self.commands().get_entity(entity) {

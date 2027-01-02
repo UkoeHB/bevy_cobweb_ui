@@ -20,8 +20,12 @@ impl Command for SaveEditor
     fn apply(self, world: &mut World)
     {
         let mut editor = world.remove_resource::<CobEditor>().expect("editor exists");
-        let mut cob_cache = world.remove_resource::<CobAssetCache>().expect("asset cache exists");
-        let registry = world.remove_resource::<CobHashRegistry>().expect("registry exists");
+        let mut cob_cache = world
+            .remove_resource::<CobAssetCache>()
+            .expect("asset cache exists");
+        let registry = world
+            .remove_resource::<CobHashRegistry>()
+            .expect("registry exists");
 
         let mut c = world.commands();
         editor.save(&mut c, &mut cob_cache, &registry);

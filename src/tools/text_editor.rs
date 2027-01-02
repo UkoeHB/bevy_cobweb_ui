@@ -2,9 +2,9 @@ use std::fmt::Debug;
 pub use std::fmt::Write; // Re-export this for `TextEditor::write`.
 use std::ops::DerefMut;
 
-use bevy::{ecs::system::SystemParam, text::LetterSpacing};
+use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
-use bevy::text::LineHeight;
+use bevy::text::{LetterSpacing, LineHeight};
 
 use crate::prelude::{FontMap, FontRequest, LocalizedText, TextLocalizer};
 
@@ -33,7 +33,13 @@ impl<'w, 's> TextEditor<'w, 's>
     pub fn root(
         &mut self,
         root_entity: impl Into<Entity>,
-    ) -> Option<(&mut String, &mut TextFont, &mut Color, &mut LineHeight, &mut LetterSpacing)>
+    ) -> Option<(
+        &mut String,
+        &mut TextFont,
+        &mut Color,
+        &mut LineHeight,
+        &mut LetterSpacing,
+    )>
     {
         let root_entity: Entity = root_entity.into();
         self.span(root_entity, 0)
@@ -47,7 +53,14 @@ impl<'w, 's> TextEditor<'w, 's>
         &mut self,
         root_entity: impl Into<Entity>,
         span: usize,
-    ) -> Option<(Entity, &mut String, &mut TextFont, &mut Color, &mut LineHeight, &mut LetterSpacing)>
+    ) -> Option<(
+        Entity,
+        &mut String,
+        &mut TextFont,
+        &mut Color,
+        &mut LineHeight,
+        &mut LetterSpacing,
+    )>
     {
         let root_entity: Entity = root_entity.into();
         self.writer
@@ -59,7 +72,7 @@ impl<'w, 's> TextEditor<'w, 's>
                     f.into_inner(),
                     c.into_inner().deref_mut(),
                     l.into_inner(),
-                    s.into_inner()
+                    s.into_inner(),
                 )
             })
     }

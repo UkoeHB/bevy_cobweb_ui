@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
 use bevy::prelude::Deref;
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::combinator::recognize;
 use nom::multi::many0_count;
 use nom::sequence::{preceded, tuple};
-use nom::Parser;
 
 use crate::prelude::*;
 

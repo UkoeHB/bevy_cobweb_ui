@@ -160,7 +160,7 @@ fn compute_value_for_target_position(
 
     let bar_bottom = bar_location - (bar_size / 2.); // Physical bottom.
     let bar_action_size = (bar_size - handle_size).max(Vec2::splat(0.)); // Size of bar where slider values are
-                                                                         // applied.
+    // applied.
     let adjusted_target = target_position_physical - (handle_size / 2.); // Adjusted down to center the handle.
     let diff = (adjusted_target - bar_bottom).max(Vec2::splat(0.)); // Distance from target to bottom.
     let mut computed_val = Vec2::default();
@@ -433,7 +433,7 @@ fn update_slider_handle_positions(
         // Get transform offset between bar and handle.
         let mut val_pos = val_vec2 * bar_action_size;
         val_pos.y = -(val_pos.y - bar_action_size.y); // Correction because y-axis is down and handle defaults to
-                                                      // top of bar.
+        // top of bar.
         let transform_offset_corrected = match axis {
             SliderAxis::X => {
                 let y_offset = (bar_size.y - handle_size.y) / 2.;

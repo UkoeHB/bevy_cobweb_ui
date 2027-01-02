@@ -1,11 +1,11 @@
-use std::collections::hash_map::Entry;
 use std::collections::HashMap;
+use std::collections::hash_map::Entry;
 use std::sync::Arc;
 
 use smallvec::SmallVec;
 use smol_str::SmolStr;
 
-use super::{path_to_string, DEFS_SEPARATOR};
+use super::{DEFS_SEPARATOR, path_to_string};
 use crate::prelude::{CobConstantValue, CobFile};
 
 //-------------------------------------------------------------------------------------------------------------------

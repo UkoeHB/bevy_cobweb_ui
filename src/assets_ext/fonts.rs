@@ -845,7 +845,7 @@ pub struct LoadLocalizedFonts(pub Vec<LocalizedFont>);
 impl Command for LoadLocalizedFonts
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_localized_fonts);
@@ -870,7 +870,7 @@ pub struct LoadFonts(pub Vec<SmolStr>);
 impl Command for LoadFonts
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, load_fonts);
@@ -892,7 +892,7 @@ pub struct RegisterFontFamilies(pub Vec<RegisterFontFamily>);
 impl Command for RegisterFontFamilies
 {
     type Out = ();
- 
+
     fn apply(self, world: &mut World)
     {
         world.syscall(self.0, register_font_families);

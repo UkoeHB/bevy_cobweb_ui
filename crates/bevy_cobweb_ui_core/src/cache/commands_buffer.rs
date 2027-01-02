@@ -1,6 +1,6 @@
+use std::collections::HashMap;
 #[cfg(feature = "hot_reload")]
 use std::collections::hash_map::Entry::{Occupied, Vacant};
-use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
 
