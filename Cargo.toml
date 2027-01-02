@@ -2,7 +2,7 @@
 name = "bevy_cobweb_ui"
 description = "UI framework for the bevy game engine"
 authors = ["koe <ukoe@protonmail.com>"]
-version = "0.24.0"
+version = "0.25.0"
 edition = "2024"
 keywords = ["gamedev", "reactive", "ui"]
 license = "MIT OR Apache-2.0"
@@ -119,8 +119,7 @@ features = [
   "default_font",
   "png",
   "x11",
-  "wav",
-  "debug" #TODO: remove me
+  "wav"
 ]
 
 [dev-dependencies]

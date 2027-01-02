@@ -1,6 +1,6 @@
 # Changelog
 
-##
+## 0.25.0
 
 - Update to bevy v0.19.
     - Update to 2024 rust edition.
